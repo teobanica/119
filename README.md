@@ -1,21 +1,40 @@
 # Equivalence and isolation of McNulty-Weigert matrices
 
-The three programs are independent. None reads external data or needs a network connection. The paper proves the general results without relying on the computations. These tests are useful for comparing conventions and for reproducing the examples.
+**Teo Banica and Santiago Pineda Montoya** (December 2026)
 
-From the extracted folder, use Python 3.10 or later with assertions enabled. Only tangent.py requires NumPy. The last check uses a C++17 compiler.
+[Read the paper](119.pdf) (28 pages) · [LaTeX source](119.tex) · [Programs and expected outputs](code/README.md)
 
-```sh
-python3 classes.py > classes.out
-diff -u classes.txt classes.out
-python3 tangent.py > tangent.out
-diff -u tangent.txt tangent.out
-g++ -std=c++17 -O3 directions.cpp -o directions
-./directions > directions.out
-diff -u directions.txt directions.out
-```
+## What happens if we exchange two bases?
 
-* classes.py computes the two compressed determinants over finite fields and enumerates projective orbits with the permitted position permutations for N = 2 and 3 through q = 31. It also distinguishes representatives up to ordinary Hadamard equivalence at small orders by exact dephasing at each possible target pivot and row and column refinement. The last four class counts for N = 5, 7 use the formula only. The final six checks concern increasing even and odd labels, and the same labels with the first two targets exchanged.
-* tangent.py works directly with all ordered pairs of rows of the full Hadamard matrix after dephasing. It constructs unnormalized overlaps of the bases. Their row and column scale factors cancel from the rank calculation. For each of seven examples it finds a full rank minor at a split prime. A smaller rank in one reduction is inconclusive, so another prime is tried.
-* directions.cpp exhausts the normalized 9 by 9 directional tests for odd primes from 5 through 79. The source labels are 0, 1, a and q denotes infinity. Target labels are taken in increasing order. The proof of coverage is in the final section of the paper. Each nonzero minor modulo a split prime gives a lower bound on rank in characteristic zero. The output counts tests, with repetitions up to symmetry. The program fails explicitly if the tested primes cannot certify a rank.
+Start with the six standard mutually unbiased bases of $\mathbb C^5$, labelled by $\infty,0,1,2,3,4$. Put three on the left and three on the right. Form the nine transition matrices, multiply each block by the corresponding entry of the Fourier matrix $F_3$, and normalize. This gives a complex Hadamard matrix of order 15.
 
-The three .txt files contain the expected output. The scripts use only integer arithmetic in all rank and counting tests. The program names match the manuscript.
+Keep the left list fixed and exchange the last two bases on the right.
+
+| Left | Right |
+| --- | --- |
+| $\infty,0,1$ | $2,3,4$ |
+| $\infty,0,1$ | $2,4,3$ |
+
+Can we get from one matrix to the other by permuting rows and columns and multiplying them by phases?
+
+**No.** The exchange moves the bases while the Fourier factors stay in place. In fact, the six labels give exactly **four inequivalent matrices**, all isolated. [Example 10.1](119.pdf#page=26) gives representatives of all four classes.
+
+## How many isolated matrices do we get?
+
+We recover the block partitions from the matrix and determine exactly which permutations of the labels preserve its equivalence class. For outer matrix $F_3$ and every prime $q\geq 5$, all choices of six distinct labels on the projective line over $\mathbb F_q$ give defect zero.
+
+| Matrix order $3q$ | 15 | 21 | 33 | 39 | 51 | 57 | 69 | 87 | 93 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Classes in this family | 4 | 8 | 60 | 124 | 324 | 460 | 896 | 1,988 | 2,448 |
+
+The count grows as $q^3/9$. See [Corollary 3.2](119.pdf#page=8) for the exact formula and [Sections 6–7](119.pdf#page=15) for the isolation proof.
+
+## What about larger Fourier matrices?
+
+For every fixed odd prime $N$, take the even labels on one side and the odd labels on the other among $0,1,\ldots,2N-1$. For all sufficiently large primes $q$, **every ordering** on the two sides gives defect zero. For $N\geq 5$ this one split gives exactly $(N-1)!(N-2)!$ classes. See [Sections 8–9](119.pdf#page=21).
+
+## Reproducing the computations
+
+The [code folder](code/README.md) contains three independent checks, with commands and expected outputs. [classes.py](code/classes.py) enumerates classes and checks determinant coefficients, [tangent.py](code/tangent.py) tests the linearized orthogonality equations directly, and [directions.cpp](code/directions.cpp) checks the normalized directional systems for outer order 3 through $q=79$.
+
+To build the paper, run pdfLaTeX on `119.tex` until the contents and references stabilize. The bibliography is included in the source.
