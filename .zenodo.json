@@ -1,0 +1,25 @@
+{
+  "title": "Equivalence and isolation of McNulty-Weigert matrices",
+  "description": "We classify McNulty-Weigert matrices constructed from a Fourier matrix of order N and 2N distinct standard mutually unbiased bases in prime dimension q. For prime N we count the equivalence classes. For N = 3 and every prime q at least 5, all these matrices have defect zero, giving asymptotically q^3/9 isolated classes of order 3q. For odd prime N we bound the defect using critical points and prove isolation when the labels exhaust the projective line. For fixed odd prime N and sufficiently large q, the even and odd labels from 0 to 2N-1 give defect zero in every ordering. This release includes the 28-page preprint, LaTeX source, programs and expected outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Pineda Montoya, Santiago"
+    }
+  ],
+  "keywords": [
+    "complex Hadamard matrices",
+    "McNulty-Weigert matrices",
+    "mutually unbiased bases",
+    "Fourier matrices",
+    "Hadamard equivalence",
+    "matrix defect",
+    "finite projective line"
+  ]
+}
