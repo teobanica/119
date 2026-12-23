@@ -1,0 +1,11 @@
+5 [5, 0, 1] [2, 3, 4] mod 31 rank 196 columns 196
+7 [7, 0, 1] [2, 3, 4] mod 43 rank 400 columns 400
+7 [0, 1, 2] [3, 4, 5] mod 43 rank 400 columns 400
+11 [11, 0, 1] [2, 3, 4] mod 67 rank 1018 columns 1024
+11 [11, 0, 1] [2, 3, 4] mod 199 rank 1020 columns 1024
+11 [11, 0, 1] [2, 3, 4] mod 331 rank 1024 columns 1024
+11 [0, 1, 2] [3, 4, 5] mod 67 rank 1024 columns 1024
+13 [13, 0, 1] [2, 3, 4] mod 79 rank 1436 columns 1444
+13 [13, 0, 1] [2, 3, 4] mod 157 rank 1442 columns 1444
+13 [13, 0, 1] [2, 3, 4] mod 313 rank 1444 columns 1444
+13 [0, 1, 2] [3, 4, 5] mod 79 rank 1444 columns 1444

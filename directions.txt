@@ -1,0 +1,20 @@
+q= 5 on=     1 off=       0 extra reductions=0
+q= 7 on=    10 off=      20 extra reductions=0
+q=11 on=    84 off=     504 extra reductions=0
+q=13 on=   165 off=    1320 extra reductions=0
+q=17 on=   455 off=    5460 extra reductions=0
+q=19 on=   680 off=    9520 extra reductions=0
+q=23 on=  1330 off=   23940 extra reductions=0
+q=29 on=  2925 off=   70200 extra reductions=0
+q=31 on=  3654 off=   95004 extra reductions=1
+q=37 on=  6545 off=  209440 extra reductions=3
+q=41 on=  9139 off=  329004 extra reductions=3
+q=43 on= 10660 off=  405080 extra reductions=1
+q=47 on= 14190 off=  595980 extra reductions=1
+q=53 on= 20825 off=  999600 extra reductions=9
+q=59 on= 29260 off= 1580040 extra reductions=11
+q=61 on= 32509 off= 1820504 extra reductions=20
+q=67 on= 43680 off= 2708160 extra reductions=22
+q=71 on= 52394 off= 3458004 extra reductions=36
+q=73 on= 57155 off= 3886540 extra reductions=48
+q=79 on= 73150 off= 5413100 extra reductions=54

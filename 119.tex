@@ -1,0 +1,1735 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en},pdftitle={Equivalence and isolation of McNulty-Weigert matrices},pdfauthor={Teo Banica and Santiago Pineda Montoya}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\PP}{P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\PSL}{PSL_2}
+\newcommand{\PGL}{PGL_2}
+\newcommand{\diag}{diag}
+\newcommand{\tr}{Tr}
+\newcommand{\rank}{rank}
+\newcommand{\adj}{adj}
+\newcommand{\im}{Im}
+
+% Private draft for discussion. The proposed byline follows the source manuscript.
+\title{Equivalence and isolation of McNulty-Weigert matrices}
+\author{\normalsize\MakeUppercase{Teo Banica and Santiago Pineda Montoya}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the McNulty-Weigert matrices obtained from a Fourier matrix of order $N$ and $2N$ distinct members of the standard family of mutually unbiased bases in prime dimension $q$. We determine the allowed permutations of the labels and give an exact formula for the number of equivalence classes when $N$ is prime. For $N=3$ we prove that every such matrix has defect zero, giving asymptotically $q^3/9$ isolated classes of order $3q$. For any odd prime $N$ we bound the defect by means of the critical points of a rational function. We obtain isolation when the labels exhaust the projective line, and for all sufficiently large $q$ when they are the even and odd integers from $0$ to $2N-1$, in arbitrary order on each side.
+\end{abstract}
+\begingroup
+\color{linkred}\hypersetup{linkcolor=linkred}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+How many isolated complex Hadamard matrices can one construct in order $15$? One way of looking at this question is to start with the $6$ standard mutually unbiased bases of $\C^5$. Choose $3$ of them on the left and put the other $3$ on the right. Form the $9$ transition matrices and multiply them, block by block, by the entries of the Fourier matrix $F_3$. Up to normalization this gives a complex Hadamard matrix of order $15$, by a construction of McNulty and Weigert \cite{mwi}.
+
+The first surprise is that the order of the bases matters. Even with the division into two sets fixed, interchanging the last two bases on the right can give an inequivalent matrix. The second is that one can settle the isolation question for this construction in every order $3q$, with $q\geq5$ prime. At order $15$ the construction gives exactly $4$ classes, all isolated.
+
+Let us explain the two questions in general. A complex Hadamard matrix of order $n$ is a matrix $H$ with entries on the unit circle satisfying $HH^*=nI$. We allow permutations and multiplications by phases of its rows and columns. We call $H$ isolated when every sufficiently close complex Hadamard matrix is equivalent to it. The defect $d(H)$ is the dimension of the space of first order phase deformations after removing row and column phases. The condition $d(H)=0$ implies isolation, as explained by Tadej and \.Zyczkowski \cite{tz}.
+
+Take an odd prime $q$, an integer $N\geq2$ with $2N\leq q+1$, and put $\omega=e^{2\pi i/N}$ and $\zeta=e^{2\pi i/q}$. We use the bases of Ivanovi\'c \cite{iva} and Wootters and Fields \cite{wfi}, written as
+\[
+ B_\infty=I,\qquad (B_c)_{xa}=q^{-1/2}\zeta^{cx^2/2+xa}
+ \qquad(c,x,a\in\F_q).
+\]
+Choose two ordered lists $s,t$ of length $N$ in $\PP^1(\F_q)$, with all $2N$ labels distinct. The matrix in question is
+\[
+ H(s,t)_{ia,jb}=\sqrt q\,\omega^{ij}(B_{s_i}^*B_{t_j})_{ab},
+ \qquad i,j\in\Z/N\Z,\quad a,b\in\F_q .
+\]
+A common projective transformation of square determinant preserves the equivalence class by \cite[Proposition~10.2]{ct}. The converse requires some care, since an equivalence is free to permute the $Nq$ rows and the $Nq$ columns in any way.
+
+\begin{introtheorem}
+For $q$ an odd prime, $N\geq2$ and $2N\leq q+1$, take two choices of $2N$ distinct labels in $\PP^1(\F_q)$. Then $H(s,t)$ and $H(s',t')$ are equivalent precisely when
+\[
+ s'_{ui+v}=g(s_i),\qquad t'_{u^{-1}j+w}=g(t_j)
+\]
+for some $g\in\PSL(\F_q)$, $u\in(\Z/N\Z)^\times$ and $v,w\in\Z/N\Z$.
+\end{introtheorem}
+
+We obtain in particular the number of ordinary equivalence classes, with no extra identifications by transposition or Galois conjugation. In outer order $2$ the answer involves the square class of a cross-ratio. In this case the isolation criterion is known from \cite[Section~10]{ct}, where the case of odd prime outer order was raised as a question.
+
+For $N=3$ the computations in \cite[Theorem~9.1]{bc} establish zero defect up to $q=31$. The following result removes this restriction.
+
+\begin{introtheorem}
+For every prime $q\geq5$ and any $6$ distinct labels in $\PP^1(\F_q)$ the matrix $H(s,t)$ with outer matrix $F_3$ has defect zero. The number of inequivalent matrices so obtained is
+\[
+ C_3(q)=\frac{(q-2)(q-3)(q-4)+4(q-3-\epsilon)}{9}
+        +(q-3)\ind_{\{q\equiv1\bmod4\}},
+\]
+where $\epsilon=1$ for $q\equiv1\bmod3$ and $\epsilon=-1$ otherwise.
+\end{introtheorem}
+
+There is a useful geometric restriction in all odd prime outer orders. Regard the two lists as the zero sets of binary forms $S,T$ of degree $N$. A direction $x$ in the label plane can contribute to the defect only when the two directional derivatives have a common zero. This also takes account of the multiplicities of these zeros.
+
+\begin{introtheorem}
+Let $N$ be an odd prime, $q\geq2N-1$ prime and $s,t$ two disjoint lists of $N$ distinct labels each. For $H=H(s,t)$ one has
+\[
+ \frac{d(H)}{q-1}\leq
+ \sum_{x\in\PP^1(\F_q)}\deg\gcd(\partial_x S,\partial_x T)\leq 2N-2 .
+\]
+If $q=2N-1$, every ordering of the projective line gives a matrix of defect zero.
+\end{introtheorem}
+
+At the other extreme one can keep the labels fixed over the rationals and let the prime $q$ increase. In connection with the question about consecutive even and odd labels in \cite[Conjecture~4.5]{bop}, we obtain the following result for square matrices.
+
+\begin{introtheorem}
+Fix an odd prime $N$ and a rational number $0<b<1$. For all sufficiently large primes $q$, the two sets
+\[
+ \{0,1,\ldots,N-1\},\qquad \{b,1+b,\ldots,N-1+b\}
+\]
+in $\F_q$ give matrices of defect zero in every ordering. For $N\geq5$ the even and odd labels among $0,\ldots,2N-1$ then give precisely $(N-1)!(N-2)!$ isolated classes.
+\end{introtheorem}
+
+We also consider translates of an arbitrary fixed set of $N$ distinct rational numbers. For large primes at most a bounded number of shifts in $\F_q$ can fail, with a bound depending only on $N$. This assertion by itself says nothing about a particular shift such as $1/2$. For the latter we will use a property of the critical points of a quotient of two polynomials with interlacing roots.
+
+The paper is organized as follows. In Sections 1--3 we discuss the construction, equivalence and enumeration. In Sections 4--5 we express the defect as a sum over directions and prove the critical point bound. Sections 6--7 deal with outer order $3$. In Sections 8--9 we study the two translation problems. We end in Section 10 with explicit matrices, computations and some questions.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of this manuscript.
+
+\section{Product bases}
+
+Two orthonormal bases of $\C^n$ are called mutually unbiased when the scalar products between vectors of the two bases have absolute value $1/\sqrt n$. Thus, writing the basis vectors as columns of two unitaries $U,V$, we obtain a complex Hadamard matrix $\sqrt n\,U^*V$. Here a complex Hadamard matrix is a square matrix with entries in $\T$ and pairwise orthogonal rows.
+
+The construction of McNulty and Weigert \cite{mwi} uses product vectors in $\C^N\otimes\C^q$. One can choose the second basis in a product according to the first coordinate. This freedom is important. If one uses the same basis in each of the $N$ positions on either side, the resulting matrix is just a tensor product.
+
+Let $q$ be an odd prime. Write $\zeta=e^{2\pi i/q}$ and identify the lines of $\F_q^2$ with $\PP^1(\F_q)$, using $u_c=(1,c)^t$ for finite $c$ and $u_\infty=(0,1)^t$. Our inner bases will be the following ones, from Ivanovi\'c \cite{iva} and Wootters and Fields \cite{wfi}.
+
+\begin{definition}
+For $c\in\PP^1(\F_q)$ we use the unitary matrices
+\[
+ B_\infty=I,\qquad
+ B_c=\frac{1}{\sqrt q}\left(\zeta^{cx^2/2+xa}\right)_{x,a\in\F_q}
+ \quad(c\in\F_q),
+\]
+with division by $2$ performed in the field $\F_q$.
+\end{definition}
+
+The label is the slope of a line. In terms of the quadratic coefficient used in \cite[Section~10]{ct}, our finite label is twice that coefficient. For later use, write
+\[
+ D(c,d)=\sqrt q\,B_c^*B_d \qquad(c\ne d).
+\]
+For example $D(\infty,0)$ is the ordinary Fourier matrix $F_q$. For finite $c,d$, writing $\chi$ for the quadratic character, we have
+\[
+ D(c,d)_{ab}=\varepsilon_q\,\chi((d-c)/2)\,
+             \zeta^{(a-b)^2/(2(c-d))},\qquad
+ \varepsilon_q=\frac{1}{\sqrt q}\sum_{x\in\F_q}\zeta^{x^2}.
+\]
+Indeed the exponent in the sum is $(d-c)x^2/2+(b-a)x$, and we can complete the square. The change of variable from $x$ to $x^2$ gives the character factor. Also $\bar\varepsilon_q=\chi(-1)\varepsilon_q$ and $|\varepsilon_q|^2=1$, the latter by summing $\zeta^{(x-y)(x+y)}$ over $x,y$. In particular $\varepsilon_q^2=\chi(-1)$. This proves mutual unbiasedness and shows that all entries of $D(c,d)$ are $4q$-th roots of unity, including when a label is infinite.
+
+We use the unnormalized Fourier matrix $F_N=(\omega^{ij})_{i,j\in\Z/N\Z}$, where $\omega=e^{2\pi i/N}$. The following restriction on the labels will be in force throughout.
+
+\begin{definition}
+Let $N\geq2$, $2N\leq q+1$, and take two ordered lists $s,t$ of length $N$ with all $2N$ entries distinct in $\PP^1(\F_q)$. We denote by $H(s,t)$ the matrix
+\[
+ H(s,t)=\big(\omega^{ij}D(s_i,t_j)\big)_{i,j\in\Z/N\Z}
+\]
+of order $Nq$. We call $N$ the outer order and $q$ the inner order.
+\end{definition}
+
+For the construction itself it would suffice to have $s_i\ne t_j$ for all $i,j$. The stronger assumption allows us to recognize the blocks and later to separate the contributions to the defect.
+
+\begin{proposition}
+The matrix $H(s,t)$ is a complex Hadamard matrix. It is the transition matrix, multiplied by $\sqrt{Nq}$, between the two orthonormal bases
+\[
+ e_i\otimes B_{s_i}e_a,\qquad \kappa_j\otimes B_{t_j}e_b
+\]
+where $\kappa_j$ is column $j$ of $F_N/\sqrt N$.
+\end{proposition}
+
+\begin{proof}
+For fixed $i$ we have an orthonormal basis of $e_i\otimes\C^q$, and the $N$ spaces so obtained are mutually orthogonal. The same argument applies on the right. Taking the products of the two transition coefficients gives the formula for $H(s,t)$. Its entries have modulus $1$ by the preceding calculation.
+\end{proof}
+
+For instance, take $N=3$ and $q=5$. The matrix for the lists $(\infty,0,1)$ and $(2,3,4)$ is
+\[
+ \begin{pmatrix}
+ D(\infty,2)&D(\infty,3)&D(\infty,4)\\
+ D(0,2)&\omega D(0,3)&\omega^2D(0,4)\\
+ D(1,2)&\omega^2D(1,3)&\omega D(1,4)
+ \end{pmatrix}.
+\]
+Exchanging $3$ and $4$ in the second list exchanges the corresponding arguments of $D$ while leaving the factors $\omega,\omega^2$ in place. We will see why this gives a different class.
+
+Recall that ordinary equivalence allows a permutation and multiplication by phases on each side. The two projective groups that occur below are $\PGL(\F_q)$ and its subgroup $\PSL(\F_q)$, consisting of the projectivities whose determinant is a square. The distinction between their actions on bases is discussed by Appleby, Bengtsson and Dang \cite{abd}. We recall the following symmetry from \cite[Proposition~10.2]{ct}.
+
+\begin{proposition}\label{prop:symmetry}
+For $g\in\PSL(\F_q)$ there is a unitary $U_g$ such that
+\[
+ U_g B_c=B_{g(c)}M_c
+\]
+for every label $c$, with $M_c$ a monomial unitary. In particular $H(gs,gt)$ is equivalent to $H(s,t)$. The defect is invariant under the whole group $\PGL(\F_q)$.
+\end{proposition}
+
+\begin{proof}
+The translation $c\mapsto c+h$ is implemented by multiplication by $\zeta^{hx^2/2}$. The map $c\mapsto-1/c$ is implemented by $F_q/\sqrt q$, since completing the square gives the new quadratic coefficient $-1/(2c)$ and a new column index $-a/c$ for $c\ne0,\infty$. The two remaining bases are exchanged up to a permutation. These projectivities generate $\PSL(\F_q)$ by elementary row operations. The common unitary cancels in each overlap, and the $M_c$ give allowed operations on the rows and columns of $H$.
+
+To check the last assertion, recall that the defect of a complex Hadamard matrix of order $n$ is the real dimension of the space
+\[
+ \left\{A\in M_n(\R)\ \bigg|\
+ \sum_l H_{rl}\bar H_{kl}(A_{rl}-A_{kl})=0\ \text{for all }r,k\right\}
+\]
+minus $2n-1$. These equations are obtained by differentiating in entrywise phases. The terms $A_{rl}=a_r+b_l$ account for the $2n-1$ dimensions. Removing them, for instance by fixing the first row and column, shows by the inverse function theorem that defect zero implies isolation. See Tadej and \.Zyczkowski \cite{tz}.
+
+Both orientations of each row pair occur, so complexifying amounts to taking the same system over $\C$. Its rank is preserved by Galois conjugation, since $\bar H_{kl}=1/H_{kl}$. For $a\in\F_q^\times$ take $\zeta\mapsto\zeta^a$ fixing $\omega$, possible since $q>N$ is prime. Extend the automorphism to include $\sqrt q$. It changes each $B_c$ to $B_{ac}$ up to a permutation of the columns and a possible sign. The same calculation applies to the conjugate entries. Thus the transformed $H$ is equivalent to $H(as,at)$. These dilations together with $\PSL(\F_q)$ generate $\PGL(\F_q)$.
+\end{proof}
+
+\section{Equivalence of the matrices}\label{classes:equivalence}
+
+In comparing $H(s,t)$ and $H(s',t')$ we are allowed to permute the $Nq$
+rows and the $Nq$ columns independently, and to multiply them by scalars
+of modulus $1$. A priori, the $q$ rows belonging to one label $s_i$
+can go to rows belonging to several different labels. We first show
+how to recognize these groups of rows, and likewise for the columns.
+We call them the row and column blocks of $H(s,t)$.
+
+\begin{lemma}\label{classes:blocks}
+For $q\geq 5$, any equivalence between $H(s,t)$ and $H(s',t')$ takes
+row blocks to row blocks and column blocks to column blocks.
+\end{lemma}
+
+\begin{proof}
+For odd $N$ we have a short argument. Take rows $r=(i,a)$, $r'=(k,c)$
+and columns $l=(j,b)$, $l'=(h,d)$. The entries of $\sqrt q\,B_{s_i}^*B_{t_j}$
+are $4q$-th roots of unity, by the quadratic Gauss sum. Thus
+\[
+ \left(\frac{H_{rl}H_{r'l'}}{H_{rl'}H_{r'l}}\right)^{4q}
+       =\omega^{4q(i-k)(j-h)}.
+\]
+The row and column scalars cancel on the left. Since $q>N$ and $N$ is
+odd, $4q$ is invertible modulo $N$. The expression is $1$ for every
+choice of $l,l'$ precisely when $i=k$, as we see by taking $j-h=1$.
+The same test with the rows varying recovers the column blocks.
+
+We give a second argument which works for both parities of $N$. This
+time we raise all entries to the power $4N$. Since $q$ is odd and
+$q>N$, we can write the result uniquely as
+\[
+ H_{ia,jb}^{4N}=\zeta^{4N E_{ia,jb}},\qquad E_{ia,jb}\in\F_q.
+\]
+Consider the rows of $E$ as points of $\F_q^{Nq}$ modulo the line of
+constant vectors. An equivalence acts on these points by a permutation
+of the coordinates and a common translation, up to reordering the
+points. Indeed, after the permutations, the row and column factors
+$x_r,y_l$ in the powered matrices satisfy $(x_ry_l)^q=1$ for every
+$r,l$. Fixing one column $l_0$, we can replace them by $x_ry_{l_0}$
+and $y_l/y_{l_0}$, which are separately $q$-th roots of unity. The
+row factors now disappear in the quotient and the column factors give
+the translation.
+
+Completing the square in the inner products gives
+\[
+ E_{ia,jb}=
+ \begin{cases}
+ (a-b)^2/(2(s_i-t_j)) & \text{if }s_i,t_j\ne\infty,\\
+ t_j a^2/2+ab & \text{if }s_i=\infty,\\
+ -s_i b^2/2-ab & \text{if }t_j=\infty.
+ \end{cases}
+\]
+For fixed $i$ the $q$ rows have the form $C_i+aL_i+a^2Q_i$. Here $L_i$
+is nonconstant in $b$ on each column block, whereas $Q_i$ is constant
+on each block and takes distinct values on distinct blocks. In particular
+$L_i,Q_i$ are independent modulo constants. Any $3$ of these rows
+span the same affine plane, by the Vandermonde determinant.
+
+To compare the planes, choose $N-1$ finite labels $t_j$, with indices
+$j\in J$. On each of the corresponding column blocks extract the
+coefficient of $b^2$. This gives a linear map to $\F_q^{N-1}$, since
+we can interpolate functions of $b$ by polynomials of degree $<q$ and
+the coefficients in question are unaffected by adding constants.
+The whole row block of index $i$ has one image, namely
+\[
+ P_i=\left(\frac{1}{2(s_i-t_j)}\right)_{j\in J},
+\]
+where we use $P_i=0$ for $s_i=\infty$. These $N$ points are affinely
+independent. Indeed, a linear combination
+\[
+ c+\sum_{j\in J}\frac{c_j}{z-t_j}
+\]
+vanishing at all $s_i$ has, on clearing denominators, a numerator of
+degree at most $N-1$ with $N$ roots if all $s_i$ are finite. If one
+of them is infinite then $c=0$, so the degree is at most $N-2$ and
+we still have $N-1$ finite roots. In either case the numerator is
+zero and all the coefficients vanish.
+
+An affine plane containing rows from $3$ different blocks therefore
+projects onto a plane, and the projection on it is injective. Its
+image contains at most $3$ of the points $P_i$, so it contains at
+most $3$ rows. A plane meeting exactly $2$ blocks contains at most
+$2$ rows from each, since $3$ rows from one block span a plane
+projecting to a single point. As $q\geq 5$, the sets of $q$ coplanar
+rows are precisely the row blocks. This description is preserved by
+equivalence. Exchanging the lists and replacing $E$ by $-E^t$ gives
+the assertion for columns.
+\end{proof}
+
+Having recovered the $2$ partitions, we can ask which permutations
+of their blocks are possible. We will see that the permutations are
+affine and that their multipliers are inverse to each other.
+
+\begin{theorem}\label{th:equiv}
+Let $q$ be an odd prime, $N\geq 2$ and $2N\leq q+1$. For each of
+$(s,t)$ and $(s',t')$ take $2N$ distinct labels in $\PP^1(\F_q)$.
+Then $H(s,t)$ and $H(s',t')$ are equivalent precisely when
+\[
+ s'_{ui+v}=g(s_i),\qquad t'_{u^{-1}j+w}=g(t_j)
+\]
+for all $i,j\in\Z/N\Z$, for some $g\in\PSL(\F_q)$,
+$u\in(\Z/N\Z)^\times$ and $v,w\in\Z/N\Z$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:symmetry} gives the equivalence coming from $g$.
+As for the permutations of the blocks, we have
+\[
+ (ui+v)(u^{-1}j+w)-ij=uwi+u^{-1}vj+vw.
+\]
+This is a sum of a row term and a column term, so the change in the
+Fourier factor is absorbed by row and column scalars. This proves
+sufficiency. For $q=3$ we have $N=2$ and $\PSL(\F_3)$ acts on the
+$4$ labels as $A_4$, since its action is faithful and its order is
+$12$. A swap in the first list is allowed, so all orderings are
+obtained in this case.
+
+Assume now $q\geq 5$. By Lemma~\ref{classes:blocks} an equivalence
+induces permutations $\alpha,\beta$ of the row and column blocks.
+Permuting and multiplying by phases the columns of $B_{s'_{\alpha(i)}}$
+and $B_{t'_{\beta(j)}}$, we obtain unitaries $U_i,V_j$ such that
+\[
+ \omega^{ij} B_{s_i}^* B_{t_j}
+       =\omega^{\alpha(i)\beta(j)}U_i^*V_j .
+\]
+In fact, all operations on the rows in block $i$ can be absorbed in
+$U_i^*$, independently of $j$, and likewise for $V_j$. Put
+$A_i=U_iB_{s_i}^*$ and $D_j=V_jB_{t_j}^*$. We obtain
+\[
+ A_i^*D_j=\omega^{ij-\alpha(i)\beta(j)}I.
+\]
+Fixing first $i$ and then $j$ shows that all $A_i,D_j$ are scalar
+multiples of a single unitary $W$. Thus the scalar on the right
+factors as a function of $i$ times a function of $j$. Taking the
+ratio on a rectangle gives
+\[
+ (\alpha(i)-\alpha(k))(\beta(j)-\beta(l))
+           =(i-k)(j-l)\pmod N.
+\]
+Take $k=l=0$. At $i=j=1$ we see that $u=\alpha(1)-\alpha(0)$ and
+$\beta(1)-\beta(0)$ are inverse units. Taking $j=1$ and then $i=1$
+gives $\alpha(i)=ui+\alpha(0)$ and $\beta(j)=u^{-1}j+\beta(0)$.
+This argument works also for composite $N$.
+
+It remains to identify the action of $W$ on the labels. Up to phases
+and permutations of basis vectors, $W$ takes $B_{s_i}$ to
+$B_{s'_{\alpha(i)}}$ and $B_{t_j}$ to $B_{t'_{\beta(j)}}$. We can
+normalize $s_0,s_1$ to $\infty,0$, and independently do the same for
+$s'_{\alpha(0)},s'_{\alpha(1)}$. Indeed $\PSL(\F_q)$ is transitive
+on ordered pairs of distinct points, since we can send the first
+point to infinity and then translate the second one to $0$.
+By Proposition~\ref{prop:symmetry} these normalizations amount to
+composing $W$ on the right and left with unitaries.
+
+The resulting unitary preserves both the standard basis and the
+Fourier basis up to phases and permutations. By the first property
+it acts on functions on $\F_q$ by $f(x)\mapsto d(x)f(\pi(x))$ for
+some permutation $\pi$. By the second, applied to $1$ and $\zeta^x$,
+\[
+ d(x)=c_0\zeta^{m_0x},\qquad
+ d(x)\zeta^{\pi(x)}=c_1\zeta^{m_1x}.
+\]
+Dividing and evaluating at $0$ gives $\pi(x)=ax+b$ with
+$a=m_1-m_0\ne 0$ and $b=\pi(0)$. Substitution in the columns of $B_s$
+now gives quadratic coefficient $a^2s/2$, so the induced map of
+labels is $s\mapsto a^2s$. This belongs to $\PSL(\F_q)$, and undoing
+the $2$ normalizations gives the required $g$.
+\end{proof}
+
+\section{Counting the classes}\label{classes:counting}
+
+Let $C_N(q)$ be the number of equivalence classes of the matrices
+$H(s,t)$, with all $2N$ labels distinct. The projective action on
+ordered lists is free, since fixing $3$ points forces a projectivity
+to be the identity. After passing to projective orbits, however, some
+permutations of the positions may fix an orbit. We compute their
+contribution for prime $N$, beginning with the odd primes.
+
+\begin{theorem}\label{th:count}
+Let $N$ be an odd prime and $q\geq 2N-1$ a prime. With
+$(x)_k=x(x-1)\ldots(x-k+1)$ and $k_d=2(N-1)/d$, we have
+\[
+ \begin{aligned}
+ N^2(N-1)C_N(q)={}&2(q-2)_{2N-3}
+ +(N-1)^3\!\!\sum_{\substack{\epsilon=\pm1\\N\mid q-\epsilon}}
+                     (q-\epsilon-N)\\
+ &+2N^2\!\!\sum_{\substack{d\mid\gcd(N-1,(q-1)/2)\\d>1}}
+      \varphi(d)^2\prod_{h=1}^{k_d-1}(q-1-hd),
+ \end{aligned}
+\]
+where $\varphi$ is Euler's totient function.
+\end{theorem}
+
+\begin{proof}
+Write $G=\PSL(\F_q)$ and let $P$ be the group of permutations of the
+$2$ lists of positions given by $i\mapsto ui+v$, $j\mapsto u^{-1}j+w$.
+We have
+\[
+ |G|=q(q^2-1)/2,\qquad |P|=N^2(N-1).
+\]
+By Theorem~\ref{th:equiv} we are counting orbits of $G\times P$ on
+injections $f$ from the $2N$ positions to $\PP^1(\F_q)$. For a given
+$p\in P$, Burnside's lemma asks us to sum over $g\in G$ the number
+of injections satisfying $fp=gf$. We divide this sum by $|G|$,
+leaving the division by $|P|$ to the end. Whenever such an injection
+exists, $p$ and $g$ have the same order. Indeed $g^m=1$ implies
+$p^m=1$ by injectivity, and $p^m=1$ implies that $g^m$ fixes at
+least $3$ points.
+
+The identity permutation therefore contributes
+$(q+1)_{2N}/|G|=2(q-2)_{2N-3}$. For $u=1$ a nonzero translation on
+just one list is impossible, since $g$ would fix the $N\geq 3$ labels
+of the other list. The remaining $(N-1)^2$ translations act by an
+$N$-cycle on each list.
+
+To count the possible $g$ in this last case, observe that an element
+of order $N$ has $2$ distinct eigenlines over $\F_{q^2}$. Indeed a
+nonidentity projectivity with a repeated eigenvalue has order $q$.
+The eigenlines are either both rational or conjugate over $\F_q$.
+Write $\epsilon=1$ in the first case and $\epsilon=-1$ in the second.
+The numbers of unordered pairs of these types are respectively
+\[
+ \binom{q+1}{2}=\frac{q(q+1)}2,\qquad
+ \frac{(q^2+1)-(q+1)}2=\frac{q(q-1)}2.
+\]
+The pointwise stabilizer of the pair in $G$ is cyclic of order
+$(q-\epsilon)/2$. Indeed, in an eigenbasis a determinant $1$ matrix
+fixing both lines has diagonal entries $a,a^{-1}$. In the rational
+case we take $a\in\F_q^\times$. In the conjugate case we choose
+conjugate eigenvectors, so the matrix is defined over $\F_q$ exactly
+when $a^q=a^{-1}$. This gives the cyclic group of order $q+1$ in
+$\F_{q^2}^\times$. In both cases we divide by the signs.
+
+Since $N$ is odd, the stabilizer contains elements of order $N$
+precisely when $N\mid q-\epsilon$, and then there are $N-1$ of them.
+Each has $q-\epsilon$ rational points outside its fixed points, all in
+cycles of length $N$. Choose the image of one position in the first
+cycle of $p$ and then of one in the second, avoiding the entire first
+orbit. This gives $(q-\epsilon)(q-\epsilon-N)$ injections. Thus for
+each eligible sign the total contribution is
+\[
+ \frac{(N-1)^2}{|G|}\frac{q(q+\epsilon)}2
+ (N-1)(q-\epsilon)(q-\epsilon-N)=(N-1)^3(q-\epsilon-N).
+\]
+
+Finally let $u$ have order $d>1$ in $\F_N^\times$. On each list the
+permutation has one fixed position, and after translating this position
+to $0$ it acts by multiplication by $u$ or $u^{-1}$. In all there
+are $2$ fixed positions and $k_d$ cycles of length $d$, with
+$N^2\varphi(d)$ choices for $p$. Now $g$ must have $2$ rational
+eigenlines, so $d\mid(q-1)/2$. For such $d$ the count of $g$ is
+$q(q+1)\varphi(d)/2$. Every other point has orbit of length $d$,
+since a nonidentity power of $g$ has the same $2$ eigenlines.
+The fixed positions can be assigned in $2$ ways, and choosing one
+image per cycle gives in all
+\[
+ 2\prod_{h=0}^{k_d-1}(q-1-hd)
+\]
+injections. Multiplication by the counts of $p$ and $g$ and division
+by $|G|$ cancel the factor $q-1$ in the product and give the last sum
+in the formula. This exhausts $P$ and proves the result.
+\end{proof}
+
+For fixed odd prime $N$ the translation term is $O_N(q)$ and the
+last sum is $O_N(q^{N-2})$, since $k_d\leq N-1$. Thus
+\[
+ C_N(q)\sim\frac{2q^{2N-3}}{N^2(N-1)}.
+\]
+We can also pass from proportions of label choices to proportions of classes.
+Indeed, each class contains between $1$ and $N^2(N-1)$ projective
+orbits of ordered lists, all of the same size $|G|$. Thus if a proportion
+$\delta$ of the ordered lists gives matrices of positive defect,
+the proportion of such classes is at most $N^2(N-1)\delta$.
+
+When $q=2N-1$ is prime the labels exhaust the projective line and
+all the classes are isolated by Theorem~\ref{th:full}. For instance,
+$N=7$ and $q=13$ give $273\,052$ isolated classes of order $91$.
+For $N=3$ we can count isolated classes for every admissible prime.
+
+\begin{corollary}\label{cor:threecount}
+Let $q\geq 5$ be prime and $\epsilon\in\{1,-1\}$ be given by
+$q\equiv\epsilon\pmod 3$. There are
+\[
+ C_3(q)=\frac{(q-2)(q-3)(q-4)+4(q-3-\epsilon)}9
+              +(q-3)\ind_{\{q\equiv 1\bmod 4\}}
+\]
+classes of matrices $H(s,t)$ of order $3q$, all isolated.
+\end{corollary}
+
+\begin{proof}
+In Theorem~\ref{th:count} the only possible $d$ is $2$. It occurs
+when $q\equiv1\pmod4$, and $k_2=2$ gives the factor $q-3$.
+Division by $18$ yields the formula. The isolation assertion is
+Theorem~\ref{th:three}.
+\end{proof}
+
+Here are the first values. Already at order $15$ we obtain $4$
+classes from the different orderings of the same $6$ labels.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrr}
+$q$ & 5 & 7 & 11 & 13 & 17 & 19 & 23 & 29 & 31\\
+$3q$ & 15 & 21 & 33 & 39 & 51 & 57 & 69 & 87 & 93\\[2pt]
+\hline\noalign{\vskip 2pt}
+$C_3(q)$ & 4 & 8 & 60 & 124 & 324 & 460 & 896 & 1988 & 2448
+\end{tabular}
+\end{center}
+
+For $N=2$ the invariant used in \cite[Section~10]{ct} is the cross-ratio
+\[
+ \lambda=\frac{(s_0-t_0)(s_1-t_1)}{(s_0-t_1)(s_1-t_0)},
+\]
+with the usual convention at infinity. The tests there for $q=5,7,11$
+suggest that, allowing Galois conjugation, the only ambiguity is
+inversion of $\lambda$. We prove this for all odd primes and
+also count the classes under ordinary equivalence.
+
+\begin{proposition}\label{classes:two}
+Let $q$ be an odd prime and $\chi$ the quadratic character of
+$\F_q^\times$. For $N=2$ the numbers of ordinary classes and isolated
+ordinary classes are respectively
+\[
+ C_2(q)=\frac{3q-4+\chi(-1)}4,\qquad
+ I_2(q)=
+ \begin{cases}
+ (q-1)/4 & \text{if }q\equiv 1\pmod 4,\\
+ (q-1)/2 & \text{if }q\equiv 3\pmod 4.
+ \end{cases}
+\]
+If Galois conjugation is allowed as well, the classes are parametrized
+by $\lambda\in\F_q-\{0,1\}$ up to inversion, and
+$\lfloor(q+1)/4\rfloor$ of them are isolated.
+\end{proposition}
+
+\begin{proof}
+First enlarge the projective group in Theorem~\ref{th:equiv} to
+$\PGL(\F_q)$. A unique projectivity sends the first $3$ labels to
+$\infty,0,1$, giving the ordered list $(\infty,0,1,\lambda)$.
+The allowed permutations are the independent swaps within the $2$
+pairs, and either single swap replaces $\lambda$ by $\lambda^{-1}$.
+Thus the enlarged orbits are indexed by the inversion orbits.
+
+The subgroup $\PSL(\F_q)$ has index $2$ in $\PGL(\F_q)$ and consists
+of the projectivities of square determinant. Thus an enlarged orbit
+splits into $2$ ordinary classes exactly when every projectivity
+realizing an allowed permutation of the normalized list has square
+determinant. Indeed, an element of the stabilizer with nonsquare
+determinant identifies the images under the $2$ cosets, and conversely
+any such identification gives an element of the stabilizer.
+
+For $\lambda\ne-1$ only the identity and the double swap preserve
+the cross-ratio. The double swap is realized by $x\mapsto\lambda/x$,
+of determinant $-\lambda$. Hence splitting occurs precisely when
+$\chi(-\lambda)=1$. At $\lambda=-1$ the double swap has determinant
+$1$, but we also have the single swap $x\mapsto -x$ of determinant
+$-1$. Together they generate all the allowed permutations, so this
+exceptional orbit splits precisely when $\chi(-1)=1$.
+
+By \cite[Theorems~10.5 and 10.6]{ct} isolation is equivalent to
+$\chi(\lambda)=-1$. If $q\equiv1\pmod4$, there are $(q-1)/4$
+inversion orbits of squares and as many of nonsquares, counting
+$-1$ once and excluding $1$. Exactly the square orbits split. If
+$q\equiv3\pmod4$, there are $(q-3)/4$ pairs of squares and as many
+pairs of nonsquares, together with the singleton nonsquare $-1$.
+Only the nonsquare pairs split. This gives both ordinary counts.
+
+Finally, the entries lie in $\Q(\zeta,\sqrt q)$, and a Galois
+automorphism sends $\zeta$ to $\zeta^a$ for some $a\in\F_q^\times$
+and $\sqrt q$ to $\pm\sqrt q$. In each finite basis this replaces
+the label $s$ by $as$ and the column index $b$ by $ab$, up to a
+common sign. The standard basis is fixed and the outer Fourier
+factors are rational. Hence the conjugate is equivalent to the
+matrix obtained by multiplying all labels by $a$, fixing infinity.
+Every $a$ occurs, since each automorphism of $\Q(\zeta)$ extends
+to the splitting field $\Q(\zeta,\sqrt q)$. Together with
+$\PSL(\F_q)$ these actions give exactly $\PGL(\F_q)$. The isolated
+count is now the number of inversion orbits of nonsquares computed
+above.
+\end{proof}
+
+\section{The defect as a sum over directions}\label{sec:directions}
+
+We turn to the isolation question. From now on $N$ is an odd prime. There is a considerable difference in size between the tangent equations for $H$ and those for $F_N$. The point of the following formula from \cite[Theorem~10.3]{ct} is that we can work with $q^2$ matrices of size $N^2$, keeping the two indices of the outer matrix throughout. We include the calculation to specify the phases.
+
+Let $x=(U,V)^t\in\F_q^2$. For each pair $i,j$ write $x=y+z$ along the lines of $s_i,t_j$, in that order. We put $c_{ij}(x)=\det(y,z)$. Thus
+\[
+ c_{ij}(x)=
+ \frac{\det(u_{s_i},x)\det(x,u_{t_j})}{\det(u_{s_i},u_{t_j})}
+ =\frac{(V-s_iU)(V-t_jU)}{s_i-t_j}
+\]
+when both labels are finite. The first expression works also at infinity. Define
+\[
+ \Lambda_{ij,kl}=\frac1N\omega^{(i-k)(j-l)},\qquad
+ D_x=\diag\left(\zeta^{c_{ij}(x)}\right),\qquad
+ h_x=\dim\ker(\Lambda-D_x).
+\]
+Here and below the cells $ij$ index the coordinates of an array of size $N\times N$.
+
+\begin{proposition}\label{prop:weyl}
+With the above conventions the defect of $H=H(s,t)$ is
+\[
+ d(H)=\sum_{x\in\F_q^2} h_x-(2Nq-1),
+\]
+where the kernel dimensions are taken over $\C$.
+\end{proposition}
+
+\begin{proof}
+Write $n=Nq$ and denote by $\mathcal U,\mathcal V$ the matrices of the two product bases, with columns $u_\alpha,v_\beta$ and corresponding rank one projections $Q_\alpha,P_\beta$. Thus $H=\sqrt n\,\mathcal U^*\mathcal V$. Given an array of real phases $A$, put $R_{\alpha\beta}=H_{\alpha\beta}A_{\alpha\beta}$. Linearized orthogonality says that $RH^*$ is self-adjoint, or equivalently that $Y=\mathcal U R\mathcal V^*$ is self-adjoint. Conversely, for such a $Y$, reality of the phases means that
+\[
+ (u_\alpha^*Yv_\beta)(v_\beta^*u_\alpha)\in\R,
+ \qquad\text{or equivalently}\qquad
+ \tr(Y[Q_\alpha,P_\beta])=0 .
+\]
+This linear system is stable under $Y\mapsto Y^*$. Hence its complex dimension with $Y$ arbitrary is the real dimension with $Y$ self-adjoint.
+
+Write $E_i,G_j$ for the projections onto $e_i,\kappa_j$. In the second factor let $X e_a=e_{a+1}$, $Ze_a=\zeta^a e_a$ and set $W_{(a,b)}=\zeta^{ab/2}X^aZ^b$. These matrices are an orthogonal basis for the trace scalar product and satisfy
+\[
+ W_yW_z=\zeta^{-\det(y,z)/2}W_{y+z}.
+\]
+The column projections of $B_c$ span the same space as the $W_{ru_c}$, $r\in\F_q$. Indeed the columns diagonalize $W_{u_c}$, with distinct eigenvalues, as follows directly from their formula. This includes $B_\infty$, which diagonalizes $Z$.
+
+We may therefore use $E_i\otimes W_y$ and $G_j\otimes W_z$ in the commutators. Write $Y=\sum_x Y_x\otimes W_x^*$. Since $x=y+z$ has a unique decomposition for every cell, taking the trace in the second factor gives
+\[
+ \tr(Y_xE_iG_j)=\zeta^{c_{ij}(x)}\tr(Y_xG_jE_i).
+\]
+For each $x$ use the coordinates $v_{ij}=\omega^{-ij}e_i^*Y_x\kappa_j$. After multiplication by $\sqrt N$ the two traces are $(\Lambda v)_{ij}$ and $v_{ij}$, respectively. For instance, expanding $\kappa_j^*Y_x e_i$ in the two bases gives
+\[
+ \sqrt N\,\tr(Y_x E_iG_j)
+ =\frac1N\sum_{k,l}\omega^{ij-kj-il+kl}v_{kl}.
+\]
+The system thus separates into the asserted kernels. Removing the row and column phases gives the result.
+\end{proof}
+
+A direction $[x]\in\PP^1(\F_q)$ will be called selected when it is one of the $2N$ labels. The following reduction explains the role of the prime outer order.
+
+\begin{proposition}\label{prop:excess}
+For $x\ne0$, put $e_{[x]}=h_x-\ind_{\{[x]\ {\rm selected}\}}$. Then $e_{[x]}$ is well defined, $e_{[x]}\geq0$, and
+\[
+ d(H)=(q-1)\sum_{[x]\in\PP^1(\F_q)} e_{[x]}.
+\]
+We call $e_{[x]}$ the excess in the direction $[x]$.
+\end{proposition}
+
+\begin{proof}
+The Fourier vectors $f_a=(\omega^{ai})_i$ give
+\[
+ \Lambda(f_a\otimes f_b)=\omega^{-ab} f_a\otimes f_b .
+\]
+This follows by summing first over $l$. In particular $\Lambda$ is unitary and symmetric. As $N$ is prime its fixed space consists of the additive arrays $v_{ij}=a_i+b_j$. Thus $h_0=2N-1$. At a selected direction precisely one row or column of exponents vanishes. Its indicator belongs to the kernel and accounts for one dimension. The total removed in this way is
+\[
+ 2N-1+2N(q-1)=2Nq-1 .
+\]
+Rescaling $x$ multiplies all exponents by a common unit. This amounts to a Galois conjugation of $\zeta$ fixing $\omega$, which preserves rank. We can now group the terms of Proposition~\ref{prop:weyl} by lines.
+\end{proof}
+
+In fact, applying a linear change of coordinates to the labels and to $x$ multiplies every exponent by the determinant of the change. Thus we can always put the direction at infinity. With $x=(0,1)^t$ the nonzero exponents are then
+\[
+ c_{ij}(x)=\frac{1}{s_i-t_j}.
+\]
+An infinite label, if present, contributes a row or column of zeros. Exchanging the lists transposes the array of cells and negates the exponents. Since $\Lambda$ commutes with transposition, this too preserves the excess.
+
+We record a second consequence of the directional formula, which we will use when the labels are fixed and $q$ varies. We need to detect excess even when a kernel vector is already known. Fix the selected position, if any. In this case set the variables on the corresponding row or column equal to $1$, and take the determinant on the orthogonal complement of its indicator. In the unselected case use the entire space. Write $E$ for the remaining cells and
+\[
+ f(z)=\det(\Lambda-\diag z)=\sum_{I\subset E} a_I \prod_{ij\in I} z_{ij}
+\]
+with this convention on the determinant. The restriction makes sense since the indicator is killed both by the matrix and by its transpose. Each variable acts by a matrix of rank at most one, so the determinant is affine in each variable separately. It has coefficients in $\Q(\omega)$ and $f(\ind)=0$ by the dimension of the fixed space.
+
+\begin{proposition}\label{prop:patterns}
+At a direction of positive excess, group the subsets $I$ of $E$ according to the value in $\F_q$ of
+\[
+                 \sum_{ij\in I}c_{ij}(x).
+\]
+In each group the sum of the coefficients $a_I$ is zero. In particular $f((\exp(uh_{ij}))_{ij\in E})=0$ as a formal series for any complex array $h$ satisfying the same equalities of sums.
+\end{proposition}
+
+\begin{proof}
+Let $b_r$ be the sum of the coefficients in the group of value $r$, with empty sum zero. Positive excess gives $\sum_{r=0}^{q-1}b_r\zeta^r=0$. Since $\Phi_q$ is irreducible over $\Q(\omega)$ by coprimality of the conductors, all $b_r$ are equal. Their sum is $f(\ind)=0$, so they all vanish. The last assertion follows by adding the terms with equal exponent.
+\end{proof}
+
+\section{Critical directions}\label{sec:crit}
+
+We have to decide whether a direction can contribute more than the dimension already accounted for. To this end we first remove the additive arrays and then reduce the remaining equations modulo $q$. The resulting matrix involves only differences of labels. It is important here to allow multiple critical points.
+
+We use the symmetric bilinear pairing $v^tw$, without conjugation. Write
+\[
+ E_m=\ind^\perp\subset k^m,\qquad P_m=I-\frac1m\ind\ind^t,
+ \qquad A_s=P_m\diag(s)|_{E_m}
+\]
+for a finite list $s$ of length $m$, over a field $k$ of characteristic zero or greater than $N$. Below the lengths are $N$ or $N-1$. The pairing on $E_m$ is nondegenerate. For a finite list write $S(z)=\prod_i(z-s_i)$, and use $T$ for the analogous polynomial of a list $t$.
+
+\begin{lemma}\label{lem:cyclic}
+For distinct entries of $s$ the characteristic polynomial of $A_s$ is $S'/m$ and the operator is cyclic. For two such lists of lengths $m,n$ the form
+\[
+     \sum_{i,j}(s_i-t_j)v_{ij}w_{ij}
+     \qquad (v,w\in E_m\otimes E_n)
+\]
+has nullity $\deg\gcd(S',T')$.
+\end{lemma}
+
+\begin{proof}
+Use a basis adapted to the constants and $E_m$. The cofactor of the constant coordinate of $zI-\diag(s)$ is $\det(zI-A_s)$. By computing the corresponding entry of the inverse, we obtain
+\[
+ \frac{\det(zI-A_s)}{S(z)}
+   =\frac1m\ind^t(zI-\diag(s))^{-1}\ind
+   =\frac1m\frac{S'(z)}{S(z)} .
+\]
+No eigenvalue is a label, since $S$ has simple roots. For an eigenvalue $\lambda$, the equation $(s_i-\lambda)v_i=\text{constant}$ determines the eigenvector up to scale. Thus over an algebraic closure there is a single Jordan block for each eigenvalue, even at a multiple root of $S'$.
+
+The displayed form is represented on the centered space by $A_s\otimes I-I\otimes A_t$. Identifying the second space with its dual by the pairing turns its kernel into the space of intertwiners of the two operators. For cyclic modules $k[z]/(f)$ and $k[z]/(g)$ a homomorphism is determined by the image of $1$, which can be any multiple of $g/\gcd(f,g)$ modulo $g$. This gives the claimed dimension.
+\end{proof}
+
+We apply the lemma after putting $x$ at infinity. Let $W=E_N\otimes E_N$ and denote by $W'$ the subspace of $W$ vanishing on the cells with zero exponent. After deleting the possible infinite label, $W'=E_m\otimes E_n$ by zero extension. On $W$ consider
+\[
+ C=(\Lambda+I)(\Lambda-I)^{-1}|_W.
+\]
+The inverse here is taken on $W$. Indeed the Fourier modes $f_a\otimes f_b$ on this space have $a,b\ne0$, so that $\omega^{-ab}\ne1$.
+
+\begin{proposition}\label{prop:jet}
+After moving the tested direction to infinity, let $S,T$ have as roots the remaining finite labels. Then its excess is at most $\deg\gcd(S',T')$. For $q\geq7$, positive excess implies that the restriction to $W'$ of the bilinear form
+\[
+ \mathcal M(X)=\diag\big(Y(s_i-t_j)\big)-\frac X2 C,
+ \qquad Y(y)=y+\frac{X^2}{12y}-\frac{X^4}{720y^3}
+\]
+has determinant zero in $\overline{\F}_q[X]/(X^6)$, where only finite pairs enter the diagonal and $\omega$ is reduced to a primitive $N$-th root.
+\end{proposition}
+
+\begin{proof}
+Work first in characteristic zero. For $z\in\ker(\Lambda-D_x)$ put
+\[
+ v=(\Lambda-I)z=(D_x-I)z .
+\]
+The first expression puts $v$ in $W$, while the second shows $v\in W'$. The kernel of this map consists of additive arrays supported on the zero cells. It is zero in the unselected case and is spanned by the corresponding indicator in the selected case. Thus the image has dimension exactly the excess.
+
+For every $w\in W'$ we have, summing over finite pairs,
+\[
+ \sum_{ij}w_{ij}v_{ij}
+         \frac{\zeta^{c_{ij}}+1}{\zeta^{c_{ij}}-1}
+         =w^t C v,\qquad c_{ij}=\frac1{s_i-t_j}.
+\]
+In fact the left side pairs $w$ with $2z+v$, and $Cv$ is the projection of this vector onto $W$. Thus the difference of the two forms has nullity at least the excess. We use difference bases $e_i-e_m$ in the first factor and $e_j-e_n$ in the second, so no change of basis is needed upon reduction.
+
+Set $\lambda=\zeta-1$. The denominators in $C$ are units at primes above $q$, since the Fourier basis change divides only by powers of $N$ and the $N$-th roots remain distinct. Multiplying the difference of the forms by $\lambda/2$ makes every entry integral there. Indeed for an integer representative $1\leq c<q$, the quotient $((1+\lambda)^c-1)/\lambda$ reduces to $c$. The $C$ term disappears and the diagonal reduces to $1/c_{ij}=s_i-t_j$. Rank cannot increase by reduction, as is seen on the minors. Lemma~\ref{lem:cyclic} gives the first assertion.
+
+For the higher coefficients multiply the original difference instead by half of
+\[
+ L=\lambda-\frac{\lambda^2}{2}+\frac{\lambda^3}{3}
+          -\frac{\lambda^4}{4}+\frac{\lambda^5}{5}-\frac{\lambda^6}{6}.
+\]
+Cancel the factor $\lambda$ before reducing. We can now send $\lambda$ to $\exp(X)-1$ modulo $X^6$ and $\omega$ to a primitive $N$-th root in $\overline{\F}_q$. Indeed $\Phi_q$ is the minimal polynomial of $\zeta$ over $\Q(\omega)$ and $\Phi_q(1+\lambda)$ reduces to $\lambda^{q-1}$, which maps to zero. All denominators left after cancellation map to units, also at $q=7$. The regular expansion is
+\[
+ \frac{L}{2}\frac{(1+\lambda)^c+1}{(1+\lambda)^c-1}
+ \longmapsto
+ \frac1c+\frac{cX^2}{12}-\frac{c^3 X^4}{720}\pmod{X^6}.
+\]
+This follows by formal division, using the logarithm through degree $6$ before cancellation. In particular it involves no analytic evaluation of a logarithm. When the excess is positive the determinant is zero before reduction, and hence also afterwards. This proves the proposition.
+\end{proof}
+
+For $N=3$ we will use $E=E_3$ and the operator $J$ on $E$ given by $Jf_1=f_1$, $Jf_{-1}=-f_{-1}$. On $W$ one has
+\[
+ C=\xi J\otimes J,\qquad \xi=\frac{\omega^{-1}+1}{\omega^{-1}-1},
+ \qquad \xi^2=-1/3 .
+\]
+This follows by evaluating both sides on the four Fourier modes. The linear coefficient of $\mathcal M$ is therefore $\gamma J\otimes J$ with $\gamma=-\xi/2$.
+
+Let us now put the critical points for different directions together. In homogeneous coordinates use the binary forms $S,T$ of degree $N$ whose simple zeros are the original labels, including any label at infinity. A factor for a finite label $s$ is $V-sU$ and a factor for infinity is $U$. For $x=[a:b]$ put $\partial_x=a\partial_U+b\partial_V$, using any representative. Set
+\[
+ R=\frac{S_V T_U-S_U T_V}{N},\qquad \psi_S=[S_V:-S_U],
+ \qquad \psi_T=[T_V:-T_U].
+\]
+In the chart $[1:z]$, writing $S(z)=S(1,z)$ and likewise for $T$, these expressions become
+\[
+ R=S'T-ST',\qquad \psi_S(z)=z-\frac{NS(z)}{S'(z)} .
+\]
+The direction $\psi_S(y)$ is the kernel of the gradient of $S$ at $y$. This description is preserved by projective change of coordinates, by the chain rule.
+
+\begin{theorem}\label{th:polar}
+For $N$ an odd prime, $q\geq2N-1$ prime and $2N$ distinct labels, put $g_x=\deg\gcd(\partial_x S,\partial_x T)$, using homogeneous gcds. Then $e_x\leq g_x$ and
+\[
+ \frac{d(H)}{q-1}\leq\sum_{x\in\PP^1(\F_q)}g_x\leq 2N-2 .
+\]
+Every direction of positive excess has the form $x=\psi_S(y)=\psi_T(y)$ for some zero $y$ of $R$ over $\overline{\F}_q$.
+\end{theorem}
+
+\begin{proof}
+At infinity the directional derivatives in the affine chart are the derivatives of the finite root polynomials up to scalar. At most one loses degree, so there is no common zero at infinity. Proposition~\ref{prop:jet} and covariance give $e_x\leq g_x$ at every direction.
+
+The two gradients are everywhere nonzero, by Euler's identity off the labels and simplicity at the labels. At a root $y$ of $S$, the first gradient kills $y$ and the second takes value $NT(y)\ne0$ on $y$. The same holds with the roles reversed. In particular $R$ is nonzero and none of its roots is a label. A common zero of the directional derivatives is a root of $R$ and determines just one direction $x$. Its multiplicity in the gcd is at most its multiplicity in $R$, as one sees by making $x$ a coordinate axis in the determinant. Thus distinct directions use disjoint parts of a divisor of degree $2N-2$. Apply Proposition~\ref{prop:excess} to finish.
+\end{proof}
+
+When there are few unused labels it is convenient to consider the product $ST$. A common zero of the directional derivatives also annihilates $\partial_x(ST)$, and we just saw that such a zero cannot be a label.
+
+\begin{theorem}\label{th:full}
+Let $N$ be an odd prime. If $q=2N-1$ is prime, every ordering of the whole projective line gives a matrix of defect zero. If $q=2N+1$ is prime, at most $N$ directions have $g_x>0$, and at most $N-1$ of these are selected.
+\end{theorem}
+
+\begin{proof}
+For the full line $ST$ is proportional to $U^qV-UV^q$. Its derivative in the rational direction $[a:b]$ is proportional to
+\[
+ bU^q-aV^q=(bU-aV)^q .
+\]
+Its only zero is the direction itself, a label. Thus every $g_x$ vanishes.
+
+With two omissions, put them at $0,\infty$. Now $ST$ is proportional to $U^{q-1}-V^{q-1}$. In a selected direction $[a:1]$ the derivative vanishes only at $[a\alpha:1]$ with $\alpha^{q-2}=1$. The only rational possibility is $\alpha=1$, since $\gcd(q-2,q-1)=1$, and this gives a label. Every selected direction with $g_x>0$ therefore costs at least $2$ in the sum of Theorem~\ref{th:polar}. If $k$ selected directions and $j$ omitted ones contribute, $2k+j\leq 2N-2$ and $j\leq2$, as claimed.
+\end{proof}
+
+For the rational labels of Section~\ref{shifts:alternating}, we will also need the critical point calculation in characteristic zero. There is a direct way to make it using a quadratic form on the complete bipartite graph of the two lists. Here $E$ again denotes the cells left after removing the possible selected row or column, and $f$ is the determinant of Section~\ref{sec:directions}.
+
+\begin{proposition}\label{prop:critical}
+If $f((\exp(uh_{ij}))_{ij\in E})$ vanishes identically for a complex array $h$, then
+\[
+ Q_h(v,w)=\sum_{ij\in E}h_{ij}(v_i-w_j)^2
+\]
+is singular on the incident vertices modulo common constants. For $h_{ij}=1/(s_i-t_j)$ with distinct finite labels, its nullity is $\deg\gcd(S',T')$ for the two finite root polynomials. If this gcd is squarefree, a basis of the kernel is obtained by evaluating $1/(z-\lambda)$ on both lists for each common root $\lambda$ of $S',T'$.
+\end{proposition}
+
+\begin{proof}
+At $u=0$ the matrix in the determinant has kernel the additive arrays orthogonal to the removed indicator, when present. Their restrictions to $E$ are precisely the arrays $v_i-w_j$ and determine them uniquely. Indeed the missing vertex value is fixed by the requirement that the omitted row or column have sum zero. Write $r$ for the dimension of this kernel. On its orthogonal complement $\Lambda-I$ is invertible. In a real orthonormal basis adapted to the two spaces, the coefficient of $u^r$ is the determinant of this invertible block times the determinant of the restriction of $-\diag h$ to the kernel. The latter is the determinant of $-Q_h$ in the corresponding basis. This proves singularity.
+
+For the reciprocal weights put $L_{ij}=(v_i-w_j)/(s_i-t_j)$. The kernel equations state that all row and column sums of $L$ vanish. Conversely, a centered $L$ arises in this way exactly when $((s_i-t_j)L_{ij})$ is additive, that is, when its double centering vanishes. Thus we obtain the kernel of the form in Lemma~\ref{lem:cyclic}, giving the asserted dimension.
+
+For a common critical point $\lambda$, the reciprocal values give $L_{ij}=-1/((s_i-\lambda)(t_j-\lambda))$, which has zero row and column sums by logarithmic differentiation. These vectors for distinct $\lambda$ are independent modulo constants. Indeed a linear combination equal to a constant on the first list gives, on clearing the simple poles, a polynomial of degree at most $m-1$ with $m$ distinct zeros. The combination is identically constant and its residues vanish. This proves the basis assertion.
+\end{proof}
+
+\section{Outer order 3 and the two cubics}
+
+We now take the outer matrix to be $F_3$, numbering each list from
+$1$ to $3$. For an unselected direction the determinant in
+Proposition~\ref{prop:jet} has order $4$. Its odd part can be expressed
+in terms of a determinant of order $3$, with rows indexed by the $s_i$
+and columns by the $t_j$. We will use this fact twice.
+
+\begin{theorem}\label{th:three}
+For any prime $q\geq 5$ and any $6$ distinct labels
+$s_1,s_2,s_3,t_1,t_2,t_3\in\PP^1(\F_q)$, the matrix $H(s,t)$
+with outer matrix $F_3$ has defect zero. In particular it is isolated.
+\end{theorem}
+
+\begin{proof}
+At $q=5$ the labels exhaust the projective line, so the result follows
+from Theorem~\ref{th:full}. For $q\geq 7$ we rule out excess in each
+direction by Proposition~\ref{prop:jet}. Proposition~\ref{three:selected}
+below deals with the selected directions. For any other direction,
+Proposition~\ref{three:cubics} reduces the problem to $2$ possibilities
+for the cubics having the labels as roots. Propositions~\ref{three:single}
+and~\ref{three:equal} exclude these in turn.
+\end{proof}
+
+We work over $k=\overline{\F}_q$, with $q\geq 7$, and take the direction
+under consideration to be $\infty$. All the forms below are bilinear.
+Put $E=\ind^\perp\subset k^3$ and let $P$ be the projection onto $E$
+along the constants. Recall that $J$ acts by $1,-1$ on the Fourier
+modes of indices $1,-1$. Since these modes are isotropic and pair
+nontrivially with one another, $J$ is skew-adjoint. Thus the linear
+coefficient on $E\otimes E$ is a symmetric operator
+\[
+ M_1=\gamma J\otimes J,\qquad \gamma^2=-1/12,\qquad M_1^2=-I/12 .
+\]
+The remaining terms come from the diagonal entries
+\[
+ Y(y)=y+\frac{X^2}{12y}-\frac{X^4}{720y^3},\qquad y=s_i-t_j,
+\]
+at the finite pairs. We compute modulo $X^6$. A common affine change
+of the finite labels preserves vanishing of the determinant, since
+multiplication of the differences by $\lambda\ne0$ multiplies the form
+by $\lambda$ and replaces $X$ by $X/\lambda$.
+
+On a selected direction one of the factors of the tensor product
+reduces to a line. The restriction of the alternating form of $J$
+to that line vanishes, so we have only the diagonal part to consider.
+
+\begin{proposition}\label{three:selected}
+If one of the $6$ labels is infinite, the determinant of the restricted
+form has a nonzero coefficient in degree $0$, $2$ or $4$.
+\end{proposition}
+
+\begin{proof}
+We can take $s=(\infty,1,-1)$. On a selected column the same averages occur with a minus sign, by exchanging the lists. We can name the infinite
+row first and normalize the $2$ finite labels by an affine change. The space of the restriction is now
+$\langle(0,1,-1)\rangle\otimes E$. Dividing the form by $2$, we obtain
+on $E$ the restriction of the diagonal form with entries $m(t_j)$, where
+\[
+ m(z)=\frac{Y(1-z)+Y(-1-z)}2
+ =-z\left(1+\frac{X^2}{12(z^2-1)}
+          -\frac{(z^2+3)X^4}{720(z^2-1)^3}\right).
+\]
+In the basis $e_1-e_3,e_2-e_3$ its determinant is
+$\sum_{i<j}m(t_i)m(t_j)$. Write
+\[
+ T(z)=\prod_j(z-t_j)=z^3+az^2+bz+c .
+\]
+If the determinant vanishes, its constant term gives $b=0$.
+Then $c\ne0$, for otherwise $0$ would be a multiple root of $T$.
+
+The $m(t_j)$ are therefore units, and dividing by their product shows
+that the sum of their reciprocals vanishes. We have
+\[
+ -\frac1{m(z)}
+ =\frac1z-\frac{X^2}{12z(z^2-1)}
+   +\frac{(3z^2-1)X^4}{360z(z^2-1)^3}.
+\]
+Partial fractions and the values of $T'/T$ at $0,1,-1$ give
+\[
+ \sum_{T(z)=0}\frac1{z(z^2-1)}
+ =-\frac{a+3c}{(a+c)^2-1}.
+\]
+The denominator is $T(1)T(-1)\ne0$, so the quadratic coefficient
+forces $a=-3c$. For the quartic coefficient we use
+\[
+ \frac{3z^2-1}{z(z^2-1)^3}
+ =\frac{(7c^2-1)z^2+(3c-15c^3)z+3c^2-18c^4}{c(4c^2-1)^2}
+ \qquad\text{at } T(z)=0 ,
+\]
+as follows by clearing denominators and replacing $z^3$ by $3cz^2-c$.
+The sums of the roots and of their squares are $3c$ and $9c^2$.
+Consequently
+\[
+ \sum_{T(z)=0}\frac{3z^2-1}{z(z^2-1)^3}=-\frac{9c}{4c^2-1}\ne0 ,
+\]
+contradicting the vanishing of the quartic coefficient.
+\end{proof}
+
+Suppose now that all the labels are finite. On $E\otimes E$ the operator
+of the form is
+\[
+ M(X)=(P\otimes P)\diag\big(Y(s_i-t_j)\big)\big|_{E\otimes E}+XM_1 .
+\]
+The determinant of the form in any basis is the product of $\det M(X)$
+and the Gram determinant of the basis. We take the tensor square of
+the basis $e_1-e_3,e_2-e_3$ and put
+\[
+ r_1=(1,0),\qquad r_2=(0,1),\qquad r_3=(-1,-1),\qquad
+ L=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+For a matrix $Y=(Y_{ij})$ of order $3$ write
+\[
+ G(Y)=\sum_{i,j}Y_{ij}(r_i\otimes r_j)^t(r_i\otimes r_j),
+ \qquad K=L\otimes L .
+\]
+The matrix of our form is $G(Y)+\beta XK$ with $Y_{ij}=Y(s_i-t_j)$.
+Indeed the Gram determinant on $E$ is $3$ and $\det J=-1$. Thus the
+alternating form of $J$ has matrix $\mu L$ with $\mu^2=-3$, giving
+$\beta^2=9\gamma^2=-3/4$.
+
+\begin{lemma}\label{three:odd}
+For any matrix $Y$ of order $3$, the odd part in $h$ of
+$\det(G(Y)+hK)$ is $2h\det Y$.
+\end{lemma}
+
+\begin{proof}
+Since $K^{-1}=K$ and every $r_i\otimes r_j$ is isotropic for $K$,
+we have $\tr(KG(Y))=0$. This gives the vanishing of the cubic term.
+The linear coefficient is $\tr(K\adj(G(Y)))$. Expanding the cofactors
+by Cauchy--Binet, each triple of distinct cells contributes the product
+of its $3$ entries of $Y$ times $v^tKv$, where $v$ is the column of signed
+maximal minors of the $3$ corresponding tensor rows.
+
+For dependent rows we have $v=0$. If a first index repeats, the span
+of the rows contains $r_i\otimes k^2$ for some $i$. Its annihilator
+is contained in $r_i^\perp\otimes k^2$, so $v$ is decomposable and
+$v^tKv=0$. The same reasoning applies to a repeated second index.
+For the $3$ diagonal cells we get $v=\pm(0,1,-1,0)^t$ and $v^tKv=2$.
+Permuting the $r_j$ in the second factor acts on $k^2$ by a matrix
+whose determinant is the sign of the permutation. On the tensor product
+this change has determinant one and multiplies $K$ by that sign
+under congruence. Thus the remaining contributions give precisely
+the signed expansion of $2\det Y$.
+\end{proof}
+
+We next convert the constant and cubic coefficients into conditions on
+\[
+ S(z)=\prod_i(z-s_i),\qquad T(z)=\prod_j(z-t_j).
+\]
+The constant term concerns their derivatives. For the cubic term it is
+convenient to interpolate in the $2$ sets of roots.
+
+\begin{proposition}\label{three:cubics}
+If the constant and cubic coefficients of $\det M(X)$ vanish, a common
+translation over $k$ puts the cubics in the form
+\[
+ S(z)=z^3+az^2+c,\qquad T(z)=z^3+dz^2+e,\qquad ce\ne0 .
+\]
+Either $a\ne d$ and $c=e$, or $a=d$ and $c\ne e$.
+\end{proposition}
+
+\begin{proof}
+Put $A=P\diag(s)|_E$ and $B=P\diag(t)|_E$. The constant operator is
+$M_0=A\otimes I-I\otimes B$. The characteristic polynomial of $A$ is
+the cofactor of the constant line in $zI-\diag(s)$, namely
+\[
+ S(z)\frac13\sum_i\frac1{z-s_i}=\frac{S'(z)}3 .
+\]
+Likewise $B$ has characteristic polynomial $T'/3$. Triangularizing
+both operators, we see that $S'$ and $T'$ have a common root. Translate
+this root to $0$. This gives the displayed cubics, with $ce\ne0$ by
+separability, and leaves all the differences unchanged.
+
+For $f$ in the quotient algebra $k[z,w]/(S(z),T(w))$, let $\mathcal R(f)$ be
+the coefficient matrix of its reduced representative, with rows and
+columns indexed by the powers $0,1,2$ of $z,w$, respectively. Evaluation
+on the $2$ root sets multiplies $\mathcal R(f)$ on the left and right by invertible
+Vandermonde matrices, one transposed. In particular
+\[
+ \det\big(Y(s_i-t_j)\big)=
+ \prod_{i<j}(s_j-s_i)(t_j-t_i)\,\det\mathcal R(Y(z-w)) .
+\]
+Here $z-w$ is a unit since the root sets are disjoint.
+
+By Lemma~\ref{three:odd} and the evenness of $Y$ in $X$, the cubic
+coefficient vanishes precisely when $[X^2]\det\mathcal R(Y(z-w))=0$. Since
+\[
+ L_0=\mathcal R(z-w)=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix},
+\]
+the condition is $[z^2w^2](z-w)^{-1}=0$, with coefficients taken
+in the reduced representative. Before reduction in $z$, interpolation
+in $w$ gives
+\[
+ [w^2]\frac1{z-w}=\sum_j\frac1{T'(t_j)(z-t_j)}=\frac1{T(z)} .
+\]
+Thus the inverse of $T$ modulo $S$ has degree at most one. Write
+\[
+ (uz+v)\big((d-a)z^2+e-c\big)\equiv1\pmod{S(z)} .
+\]
+If $d\ne a$, then $u\ne0$ and comparison of the linear coefficients
+gives $u(e-c)=0$, hence $e=c$. If $d=a$, then $e\ne c$ because the
+cubics have no common root.
+\end{proof}
+
+\section{Common critical points and the fifth coefficient}
+
+We continue with the cubics of Proposition~\ref{three:cubics}. Suppose
+first that the derivatives are distinct. Their only common root is $0$ and
+\[
+ S(z)=z^3+az^2+c,\qquad T(z)=z^3+dz^2+c,\qquad D=d-a\ne0 .
+\]
+We can compute the quadratic coefficient using a single kernel vector.
+This vector can be isotropic, so we avoid dividing by its square norm.
+
+\begin{lemma}\label{three:second}
+If $a\ne d$ and $c=e$, vanishing of the quadratic coefficient of
+$\det M(X)$ implies $3a^2+5ad+3d^2=0$.
+\end{lemma}
+
+\begin{proof}
+Put $u_i=1/s_i$, $v_j=1/t_j$ and $p=u\otimes v$. We have $u,v\in E$
+and $Au=Bv=0$. The other eigenvalues of $A,B$ are respectively
+\[
+ \alpha=-2a/3,\qquad \delta=-2d/3 .
+\]
+Since $\alpha\ne\delta$, at least one of the operators has distinct
+eigenvalues. Splitting that factor into eigenlines shows that
+$\ker M_0=\langle p\rangle$, even if the other operator has a double
+eigenvalue. Indeed $A$ and $B$ each have a kernel of dimension one,
+since the corresponding diagonal operator is invertible before
+compression.
+
+The vector $Ju$ spans $u^\perp$ in $E$. By symmetry $A$ preserves
+this line and acts there by $\alpha$. This also holds if $u$ is
+isotropic, in which case $u^\perp=\langle u\rangle$ and $\alpha=0$.
+The same reasoning applies to $B$ and $Jv$. Thus
+\[
+ M_0M_1p=(\alpha-\delta)M_1p,\qquad p^tM_1p=0 .
+\]
+The linear coefficient of $\det M(X)$ vanishes by
+Lemma~\ref{three:odd}, since $(s_i-t_j)$ has rank $2$. If the quadratic
+coefficient vanishes as well, choose a column of $\adj(M(X))$ nonzero
+at $X=0$. Rescaling it gives a vector $p+Xp_1+X^2p_2$ in the kernel
+modulo $X^3$. Comparing linear terms gives
+\[
+ p_1=-\frac{M_1p}{\alpha-\delta}\pmod{\langle p\rangle}.
+\]
+Write $M_2=[X^2]M(X)$. Pairing the equation
+$M_0p_2+M_1p_1+M_2p=0$ with $p$ and using $M_1^2=-I/12$ yields
+\[
+ 0=12p^tM_2p+\frac{p^tp}{\alpha-\delta}
+   =\sum_{i,j}\frac1{s_i^2t_j^2(s_i-t_j)}+\frac{6ad}{Dc^2}.
+\]
+
+To evaluate the sum, put $P_h=\sum_i s_i^{-h}$. The reciprocals of
+the $s_i$ are the roots of $cz^3+az+1$, so that
+\[
+ (P_1,P_2,P_3,P_4,P_5)
+ =\left(0,-\frac{2a}c,-\frac3c,\frac{2a^2}{c^2},\frac{5a}{c^2}\right).
+\]
+The same formulas with $d$ hold for the $t_j$. In particular, by
+partial fractions,
+\[
+ \sum_j\frac1{t_j^2(z-t_j)}=-\frac{2d}{cz}+\frac{T'(z)}{z^2T(z)} .
+\]
+At $z=s_i$ we have $T(z)=Dz^2$. Multiplying by $s_i^{-2}$ and summing
+over $i$ gives
+\[
+ -\frac{2d}c P_3+\frac{3P_4+2dP_5}D
+   =\frac{6a^2+4ad+6d^2}{Dc^2}.
+\]
+Adding $6ad/(Dc^2)$ gives the claimed condition.
+\end{proof}
+
+We now return to the determinant of order $3$. The same interpolation
+identity used for the cubic coefficient gives the fifth coefficient
+after $2$ differentiations.
+
+\begin{proposition}\label{three:single}
+If $a\ne d$ and $c=e$, the quadratic and fifth coefficients of
+$\det M(X)$ cannot both vanish.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{three:odd}, vanishing of the fifth coefficient requires
+$[X^4]\det\mathcal R(Y(z-w))=0$ in the notation of Proposition~\ref{three:cubics}.
+Put $U=D/(z-w)$ in the quotient by $S(z),T(w)$. We have
+\[
+ \mathcal R(Y(z-w))=L_0+\frac{X^2}{12D}\mathcal R(U)
+                          -\frac{X^4}{720D^3}\mathcal R(U^3) ,
+\]
+where the cube is taken in the quotient algebra. Interpolating first
+in one variable and then in the other gives
+\[
+ [w^2]U=\frac D{T(z)}=\frac1{z^2}=-\frac{z+a}c,\qquad
+ [z^2]U=-\frac D{S(w)}=\frac1{w^2}=-\frac{w+d}c .
+\]
+These are the last column and row of $\mathcal R(U)$. Their common corner
+vanishes, so expansion along the last row gives
+\[
+ [h^2]\det\big(L_0+h\mathcal R(U)\big)=\frac{a-d}{c^2}=-\frac D{c^2}.
+\]
+
+For the term involving $U^3$, differentiate
+$[w^2](z-w)^{-1}=1/T(z)$ twice in $z$ \emph{before} reducing modulo
+$S$. Dividing by $2$ and using $T(z)=Dz^2$ after reduction, we get
+\[
+ [w^2]U^3
+ =D^3\left(\frac{T'(z)^2}{T(z)^3}-\frac{T''(z)}{2T(z)^2}\right)
+ =\frac{(3z+2d)^2-D(3z+d)}{z^4}.
+\]
+The coefficients of $z^2$ in $z^{-2},z^{-3},z^{-4}$ modulo $S$ are
+$0,a/c^2,1/c^2$, respectively, by $z^{-2}=-(z+a)/c$. Hence
+\[
+ [z^2w^2]U^3=\frac{3a^2+10ad+3d^2}{c^2}.
+\]
+This is the only entry of $\mathcal R(U^3)$ needed in the determinant. Combining
+the $2$ contributions gives
+\[
+ [X^4]\det\mathcal R(Y(z-w))
+ =-\frac1{144Dc^2}-\frac{3a^2+10ad+3d^2}{720D^3c^2}
+ =-\frac{a^2+d^2}{90D^3c^2}.
+\]
+If both coefficients vanish, then $a^2+d^2=0$ and
+Lemma~\ref{three:second} gives $5ad=0$. Since $q\geq7$, this forces
+$a=d=0$, a contradiction.
+\end{proof}
+
+It remains to consider the case $S'=T'$. Here the kernel of the
+constant operator has dimension $2$. The calculation depends on whether
+the common derivative has one or $2$ distinct roots.
+
+\begin{proposition}\label{three:equal}
+If $a=d$ and $c\ne e$, the determinant of $M(X)$ has a nonzero
+coefficient in degree $2$ or $4$.
+\end{proposition}
+
+\begin{proof}
+If $a\ne0$, choose eigenbases $u_1,u_2$ of $A$ and $v_1,v_2$ of $B$,
+taking the common eigenvalues in the same order. The kernel of $M_0$
+is spanned by $u_1\otimes v_1,u_2\otimes v_2$. On this kernel the
+form of $M_1$ has zero diagonal and nonzero off-diagonal entries,
+since the alternating form of $J$ pairs the $2$ vectors of either basis
+nontrivially. On a complementary space the constant form is nonsingular.
+Taking the Schur complement of this block leaves on the kernel the
+restriction of $XM_1$ up to terms of degree at least $2$. The quadratic
+coefficient of the determinant is therefore nonzero.
+
+If $a=0$, write $S(z)=z^3-r$, $T(w)=w^3-\rho$, with
+$r\rho(r-\rho)\ne0$. Use the vectors of first and second powers of
+the roots as bases of the $2$ copies of $E$. Each basis consists of the
+$2$ Fourier modes in some order, up to scalar factors, since the roots
+are the $3$ cube-root multiples of any one of them. In the tensor basis
+$zw,zw^2,z^2w,z^2w^2$, put
+\[
+ h=\pm\gamma X,\qquad u=\frac{X^2}{12(r-\rho)},
+\]
+where the sign depends on the ordering of the modes. The operator
+matrix through degree $3$ is
+\[
+ \begin{pmatrix}
+ h&\rho u&ru&0\\
+ -1&-h&0&ru\\
+ 1&0&-h&\rho u\\
+ u&1&-1&h
+ \end{pmatrix}.
+\]
+Indeed, multiplication by $z-w$ gives the constant part, and for
+the quadratic part we use
+$(z-w)^{-1}=(z^2+zw+w^2)/(r-\rho)$. In both computations the projection
+kills any monomial constant in either variable.
+
+The constant matrix has rank $2$, so the omitted terms of degree $4$
+cannot contribute to the determinant through that degree. Expanding
+and using $h^2=-X^2/12$ gives
+\[
+ \det M(X)\equiv h^4+2(r-\rho)uh^2+(r+\rho)^2u^2
+ =\frac{r\rho}{36(r-\rho)^2}X^4\pmod{X^5},
+\]
+which proves the assertion.
+\end{proof}
+
+The proof of Theorem~\ref{th:three} is now complete. We finish by
+checking how far the determinant has to be expanded. On selected
+directions degree $4$ suffices, and on the other directions degree $5$
+suffices. Both bounds are attained for this test.
+
+\begin{example}\label{three:seventeen}
+At $q=17$ take $s=(\infty,1,-1)$ and $t=(4,5,11)$. The diagonal entries of
+the averaged form in Proposition~\ref{three:selected} are
+\[
+ 13+3X^2+14X^4,\qquad 12+5X^2+4X^4,\qquad 6+9X^2+12X^4 .
+\]
+The sum of their pairwise products is $X^4$ modulo $X^6$.
+\end{example}
+
+For an unselected direction we use the matrix of the form in the
+difference basis, so that the scalar in its linear term is $\beta$.
+
+\begin{example}\label{three:seventyone}
+At $q=71$ take $s=(6,42,48)$ and $t=(21,22,52)$. The root polynomials
+are $S(z)=z^3+46z^2+45$ and $T(z)=z^3+47z^2+45$. Substitution in
+$G(Y)+\beta XK$ gives, modulo $X^6$,
+\[
+ \det\big(G(Y)+\beta XK\big)
+ =(25+57\beta^2)X^2+(66+\beta^4)X^4+50\beta X^5 .
+\]
+Since $\beta^2=-3/4=17$ in $\F_{71}$, the determinant reduces to
+$50\beta X^5$. Its coefficients through degree $4$ all vanish.
+\end{example}
+
+\section{Alternating labels}\label{shifts:alternating}
+
+Consider two arithmetic progressions with the same step, the second
+starting strictly between the first two terms of the first. We can
+normalize the step to one. The following result allows arbitrary
+permutations within each progression.
+
+\begin{theorem}\label{th:alternating}
+Fix an odd prime $N$, put $A=\{0,1,\ldots,N-1\}$ and let
+$b\in\Q$, $0<b<1$. For all sufficiently large primes $q$, every
+ordering $s$ of $A$ and $t$ of $A+b$, reduced modulo $q$, gives
+$d(H(s,t))=0$. In particular this holds for the even labels against
+the odd labels among $0,1,\ldots,2N-1$.
+\end{theorem}
+
+The last assertion concerns the square Fourier case of the arithmetic
+isolation problem in \cite[Conjecture~4.5]{bop}. The prime threshold
+here may depend on $N$ and $b$. We shall first explain how an infinite
+sequence of exceptional primes would give a direction over $\C$.
+The order of the labels on the real line will then enter the proof.
+
+Throughout this section $N$ is an odd prime. Fix two lists of $N$
+distinct rational labels, with no common member. For
+$x=[U:V]$ write
+\[
+ c_{ij}(x)=\frac{(V-s_iU)(V-t_jU)}{s_i-t_j}.
+\]
+All the equalities between subset sums of these entries are independent
+of the representative of $x$. As in Proposition~\ref{prop:patterns},
+choose either an unselected direction or a specified selected position.
+In the first case use $f(z)=\det(\Lambda-\diag z)$. In the second,
+set the diagonal variables on the specified row or column equal to one
+and take the determinant on the orthogonal complement of its indicator.
+Write $E$ for the remaining cells, including all cells in the first case,
+and expand
+\[
+ f(z)=\sum_{I\subset E} a_I\prod_{ij\in I}z_{ij}.
+\]
+We consider partitions of the subsets of $E$ for which the sum of
+the $a_I$ in each part is zero. The equations attached to such a
+partition are
+\[
+ \sum_{ij\in I}c_{ij}(x)=\sum_{ij\in J}c_{ij}(x)
+ \qquad\text{for $I,J$ in the same part}.
+\]
+We require $x$ to have the chosen selection status. Coincidences
+between different parts are allowed, since their coefficient sums
+remain zero upon merging.
+
+\begin{lemma}\label{shifts:lift}
+If positive defect occurs for infinitely many primes of distinct
+reduction, then for one choice of ordering, selection status and
+partition, the subset sum equations have a solution of degree at most
+$2$ over $\Q$ with that status.
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{prop:patterns} gives a direction of excess and such
+a partition at every exceptional prime. There are finitely many
+choices, so fix one occurring infinitely often. For a selected position
+we can substitute the rational label itself. The resulting rational
+numbers vanish modulo infinitely many primes and hence are zero.
+
+In the unselected case the equations are homogeneous binary quadratics
+over $\Q$. If they all vanish identically, choose any rational direction
+outside the labels. Otherwise divide the nonzero forms by their
+homogeneous gcd. The quotients have no common projective zero, and this
+remains true modulo all sufficiently large primes. Indeed on each of
+the two affine charts a polynomial combination of the quotients equals
+one, and we can clear the denominators. Thus the gcd must have a root
+outside the labels over $\C$. If all its roots were labels, its
+factorization into their linear forms would preclude an unselected
+root at every sufficiently large prime. Its degree is at most two.
+\end{proof}
+
+We now work over $\C$. Put $S(z)=\prod_i(z-s_i)$,
+$T(z)=\prod_j(z-t_j)$ and recall the projective maps and Wronskian
+from Theorem~\ref{th:polar}, in the chart $[1:z]$,
+\[
+ \psi_S(z)=z-\frac{NS(z)}{S'(z)},\qquad
+ \psi_T(z)=z-\frac{NT(z)}{T'(z)},\qquad R=S'T-ST'.
+\]
+We regard $R$ as a binary form of degree $2N-2$.
+
+\begin{lemma}\label{shifts:pencil}
+For any solution $x$ of the subset sum equations with the chosen
+status there is a zero $y$ of $R$ with
+$\psi_S(y)=\psi_T(y)=x$. If $x$ is nonreal and $R$ is squarefree,
+one can take $y=\overline{x}$.
+\end{lemma}
+
+\begin{proof}
+For every array $h$ satisfying the same linear equalities as $c(x)$
+between subset sums, the series $f((\exp(uh_{ij}))_{ij\in E})$
+vanishes identically by summation within each part. Hence the graph
+form
+\[
+ Q_h(v,w)=\sum_{ij\in E}h_{ij}(v_i-w_j)^2
+\]
+on the vertices incident to $E$, modulo common constants, is singular by the
+leading coefficient calculation of Proposition~\ref{prop:critical}.
+Transport $x$ to infinity, omitting the selected label if present.
+The entries on $E$ become the reciprocal differences of the new labels
+up to a common nonzero factor. Indeed each numerator in $c_{ij}$ is
+a product of two determinants, and the denominator cancels the scales
+of the two label representatives. Proposition~\ref{prop:critical}
+now gives a common critical point of the two finite root polynomials.
+In the original coordinates this is the assertion about $y$, by the
+projective gradient calculation of Theorem~\ref{th:polar}.
+
+Suppose $x$ is nonreal. The labels are rational, so $x$ and
+$\overline{x}$ are unselected and satisfy the same equalities. Send
+them to $\infty$ and $0$, respectively, by a single projectivity.
+Denote the new labels by $a_i,b_j$ and their monic root polynomials
+by $P,L$. The two arrays, up to separate nonzero factors, are
+\[
+ c_{ij}=\frac{1}{a_i-b_j},\qquad
+ h_{ij}=\frac{a_i b_j}{a_i-b_j}.
+\]
+Since every linear combination still satisfies the equalities, the
+pencil $Q_c+uQ_h$ is singular identically. In particular $Q_h$ is
+singular on $\ker Q_c$. Indeed, take a basis beginning with the
+kernel and compare the coefficient of $u^{\dim\ker Q_c}$ in the
+determinant. It is the product of the determinant of this restriction
+and the nonzero determinant of the complementary block of $Q_c$.
+
+The homogeneous Wronskian transforms by substitution and a nonzero
+scalar. Thus $P'L-PL'$ is squarefree, and so is $\gcd(P',L')$.
+By Proposition~\ref{prop:critical} a basis of $\ker Q_c$ consists
+of the vectors given by evaluating $1/(z-\lambda)$ at the vertices,
+where $P'(\lambda)=L'(\lambda)=0$. In this basis the bilinear form
+associated to $Q_h$ has entries
+\[
+ \sum_{i,j}
+ \frac{a_i b_j(a_i-b_j)}
+ {(a_i-\lambda)(a_i-\mu)(b_j-\lambda)(b_j-\mu)} .
+\]
+For $\lambda\ne\mu$, partial fractions and the critical point
+conditions give
+$\sum_i a_i/((a_i-\lambda)(a_i-\mu))=0$ and the same identity
+on the other list. Expanding $a_i-b_j$ therefore gives zero.
+For $\mu=\lambda$, write $a_i=(a_i-\lambda)+\lambda$ and likewise
+for $b_j$. The diagonal entry becomes
+\[
+ N\lambda\left(\sum_j\frac{1}{(b_j-\lambda)^2}
+                 -\sum_i\frac{1}{(a_i-\lambda)^2}\right).
+\]
+The parenthesis is the derivative of $P'/P-L'/L$ at $\lambda$.
+It is nonzero since the numerator has a simple zero there and
+$P(\lambda)L(\lambda)\ne0$. Singularity forces some $\lambda$ to
+be zero. This is the image of $\overline{x}$ under our projectivity,
+as required.
+\end{proof}
+
+For real labels there is a useful obstruction to the last conclusion. It comes from the action of the two maps on the upper half-plane.
+
+\begin{lemma}\label{shifts:interlace}
+Let the second set be a translate of the first by a positive rational
+number $b$ smaller than every gap between consecutive elements of the
+first set. If $R$ is squarefree, no partition as above admits a
+solution of the subset sum equations with the chosen status over $\C$.
+\end{lemma}
+
+\begin{proof}
+In increasing order the roots of $S$ and $T$ strictly interlace, with
+a root of $S$ first. Thus
+\[
+ \frac{T(z)}{S(z)}=1+\sum_i\frac{c_i}{z-s_i},
+ \qquad c_i=\frac{T(s_i)}{S'(s_i)}<0 .
+\]
+The derivative is strictly positive on the real line away from the
+poles. At a pole $s_i$ we have $S'(s_i)T(s_i)\ne0$, and the leading
+coefficient of $R$ in degree $2N-2$ is $-Nb$. Hence every zero $y$
+of $R$ is nonreal.
+
+For $z$ in the upper half-plane $\HH$, put $D(z)=\sum_i(z-s_i)^{-1}$.
+Its imaginary part is negative. By strict Cauchy--Schwarz,
+\[
+ \operatorname{Im}\psi_S(z)=\operatorname{Im}(z)
+ \left(1-\frac{N\sum_i|z-s_i|^{-2}}{|D(z)|^2}\right)<0 .
+\]
+The strict inequality uses the distinctness of the $s_i$. Conjugation
+gives the reverse inequality in the lower half-plane. In particular
+$x=\psi_S(y)$ in Lemma~\ref{shifts:pencil} must be nonreal.
+
+Replacing $x$ by its conjugate if necessary, take $\overline{x}\in\HH$.
+The second part of Lemma~\ref{shifts:pencil} gives
+$\psi_S(\overline{x})=\psi_T(\overline{x})=x$. Since
+$\psi_T(z)=b+\psi_S(z-b)$, the antiholomorphic self-map
+$z\mapsto\overline{\psi_S(z)}$ of $\HH$ fixes both $\overline{x}$
+and $\overline{x}-b$. Its square must be the identity by Schwarz's
+lemma, after sending one fixed point to the center of the unit disc.
+Yet this square is the restriction of $\psi_S\circ\psi_S$, of degree
+$(N-1)^2>1$. Indeed $zS'-NS$ has degree at most $N-1$, and it is
+coprime to $S'$ since $S$ has simple roots. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:alternating}]
+By Lemmas~\ref{shifts:lift} and~\ref{shifts:interlace} it remains
+to prove squarefreeness for every shift in the stated interval.
+Translate both sets by $-a$, where $a=b/2$. Their roots are now
+$j-a,j+a$ for $0\le j<N$. Away from these roots,
+\[
+ \frac{R(z)}{S(z)T(z)}=-2a F_a(z),\qquad
+ F_a(z)=\sum_{j=0}^{N-1}\frac{1}{(z-j)^2-a^2}.
+\]
+For $0<a<1/2$ we show that on every vertical line $z=k+iy$, $0\le k<N$ integral,
+the real part of $F_a$ is strictly negative. The corresponding sum
+over the whole integer lattice is
+\[
+ \sum_{d\in\Z}\frac{1}{(d+iy)^2-a^2}
+ =\frac{\pi}{2a}\big(\cot\pi(iy-a)-\cot\pi(iy+a)\big)
+ =-\frac{\pi\sin(2\pi a)}
+ {a(\cosh(2\pi y)-\cos(2\pi a))}<0
+\]
+by the partial fraction expansion of the cotangent. The series is
+absolutely convergent. The real part of the summand is even in $d$
+and has the sign of $d^2-y^2-a^2$. The symmetric partial sums of
+real parts therefore start negative, decrease until the sign changes
+and then increase to a negative limit. The real part of $F_a(k+iy)$
+is the average of the symmetric sums with radii $k$ and $N-1-k$.
+This proves the claim.
+
+At $a=1/2$ the two polynomials have $N-1$ common factors, and
+\[
+ R(z)=-N\prod_{j=0}^{N-2}(z-j-1/2)^2.
+\]
+As $a$ decreases from $1/2$ to any fixed positive value, the leading
+coefficient $-2Na$ stays bounded away from zero. The roots stay
+bounded and none crosses a vertical line just considered. By
+continuity of the roots with multiplicities, each open strip between
+successive lines contains precisely two roots. For $0<a<1/2$ they
+are nonreal by interlacing, hence form a distinct conjugate pair.
+These strips account for all $2N-2$ roots. Finally, at $b=1/2$
+multiplying all labels by two preserves the defect by projective
+covariance and cyclotomic conjugacy, giving the even and odd sets.
+\end{proof}
+
+\section{Varying the shift}\label{shifts:variable}
+
+We next let the shift vary in the prime field. In this problem we
+can start with an arbitrary finite set of rational points.
+
+\begin{theorem}\label{th:translate}
+Let $N$ be an odd prime and $A\subset\Q$ a set of $N$ elements.
+There is a nonzero polynomial $P\in\Z[B]$ of degree bounded in
+terms of $N$ alone with the following property. For every sufficiently
+large prime $q$ and every $b\in\F_q$ with $P(b)\ne0$, the reduction
+of $A$ is disjoint from its translate by $b$, and every ordering of
+the two sets gives a matrix of defect zero. Thus at most $O_N(1)$
+shifts are exceptional, with the starting prime allowed to depend on $A$.
+\end{theorem}
+
+\begin{proof}
+Write $S(z)=\prod_{a\in A}(z-a)$. We first find infinitely many
+rational specializations for which the subset sum equations have no solution of the required status
+over $\C$, for any of the partitions under consideration. For small
+positive shifts the sets interlace. To apply Lemma~\ref{shifts:interlace}
+we claim that the Wronskian is squarefree for all but finitely many
+shifts.
+
+Indeed the polynomial
+\[
+ S'(z)S(w)-S(z)S'(w)
+\]
+has no repeated factor in $\C[z,w]$. There is no factor depending
+only on $w$, by coprimality of $S$ and $S'$. Over $\C(w)$ its roots
+in $z$ are simple, since the nonconstant rational function $S'/S$
+has only finitely many critical values and $(S'/S)(w)$ is
+transcendental over $\C$. The invertible linear substitution $w=z-B$
+preserves the absence of repeated factors. Passing to $\C(B)[z]$
+now gives a squarefree polynomial, exactly the Wronskian for shift
+$B$. Its leading coefficient is $-NB$. Excluding the zeros of this
+coefficient and of the resultant with its derivative proves the claim.
+Thus infinitely many positive rational shifts smaller than the least
+gap have the required property.
+
+Fix an ordering of each set, a selection status and a partition
+whose coefficient sums vanish. These choices do not depend on $B$.
+Multiply the subset sum equations by the common
+denominator
+\[
+ \Delta(B)=\prod_{a,a'\in A}(a-a'-B).
+\]
+The resulting equations are rows on $(U^2,UV,V^2)$ with entries
+in $\Q[B]$ of degree at most $D=N^2+1$. We will retain a single
+nonzero polynomial of degree at most $4D$ for this choice. Outside
+its zeros and the zeros of $\Delta$ there can be no solution of the
+prescribed status, also after reduction modulo sufficiently large primes.
+
+For a selected position substitute its label, either $a$ or $a+B$,
+for $V$ and take $U=1$. At least one of the resulting polynomials
+is nonzero, by the rational specializations just found. Retain one
+such polynomial, of degree at most $D+2$.
+
+For an unselected direction consider the rank of the rows over
+$\Q(B)$. It cannot be zero since then every unselected direction
+would work at the rational specializations. If it is three, retain a
+nonzero minor of size three. At rank two take the cross product
+$w=(w_0,w_1,w_2)$ of two independent rows. The only possible
+projective solution in the three coordinates is $[w_0:w_1:w_2]$.
+If $w_0w_2-w_1^2$ is nonzero as a polynomial, retain it. Its degree
+is at most $4D$, and every vector of the form $(U^2,UV,V^2)$ satisfies
+the corresponding quadratic equation.
+
+Otherwise, at infinitely many of our rational specializations $w$
+is nonzero and the point it defines lies on the conic. It satisfies
+all rows since all minors of size three vanish identically. The conic
+is parametrized by $[U^2:UV:V^2]$, so the corresponding direction
+must be one of the selected labels. One fixed label $l(B)$ occurs
+infinitely often. Thus $w$ is identically proportional to
+$(1,l(B),l(B)^2)$ by vanishing of the minors of size two. Retain the
+nonzero coordinate $w_0$.
+
+Finally suppose the rank is one. Choose a nonzero row and view it as
+a binary quadratic. At all but finitely many of the same specializations
+it is nonzero and all other rows are multiples of it. Both
+roots over $\C$ must be selected, allowing a double root. By finiteness
+the same two labels $l(B),l'(B)$ work infinitely often. The quadratic
+is therefore identically proportional to
+\[
+ (V-l(B)U)(V-l'(B)U).
+\]
+Retain its nonzero coefficient of $V^2$.
+
+Multiply the retained polynomials over all choices and include
+$\Delta$. Clear rational denominators to get $P$. The number of
+choices is bounded solely in terms of $N$. The identities used in the
+rank argument persist modulo every sufficiently large prime, and the
+reduction of $P$ is nonzero as a polynomial. At a shift with $P(b)\ne0$
+we have excluded all the partitions required by
+Proposition~\ref{prop:patterns} for positive defect. The root bound
+over $\F_q$ proves the last assertion.
+\end{proof}
+
+We can now combine the translate result with the classification. The count simplifies because for large $q$ the source set has only two projective symmetries.
+
+\begin{corollary}\label{cor:split}
+Fix an odd prime $N\ge5$ and put $A=\{0,1,\ldots,N-1\}$. For every
+sufficiently large prime $q$, the orderings of the even labels against
+the odd labels among $0,1,\ldots,2N-1$ give precisely
+\[
+                         (N-1)!\,(N-2)!
+\]
+ordinary equivalence classes, all isolated. More generally, let $G_q$
+count the shifts $b\in\F_q$ for which $A,A+b$ are disjoint and every
+ordering gives defect zero. Then $G_q=q-O_N(1)$, and the number of
+ordinary classes from all these shifts together is
+\[
+ \frac{G_q\,(N-1)!\,(N-2)!}{1+\ind_{\{q\equiv1\pmod4\}}}
+\]
+for all sufficiently large $q$.
+\end{corollary}
+
+\begin{proof}
+The projective stabilizer of $A$ over $\Q$ consists of the identity
+and the reflection $z\mapsto N-1-z$. Indeed, on the real projective
+line a projectivity preserving cyclic order acts on $A$ by a rotation.
+As $N$ is prime a nontrivial rotation would generate all rotations.
+Yet the successive quadruples $(0,1,2,3)$ and $(N-2,N-1,0,1)$ have
+different cross-ratios,
+\[
+             \frac43,\qquad \frac{(N-2)^2}{(N-3)(N-1)} .
+\]
+Composing with the reflection settles the other orientation. The same
+stabilizer works modulo all large primes. Each permutation of $A$
+determines a rational projectivity on three of its points, and any
+failed equality on the remaining points persists outside finitely
+many primes.
+
+The reflection sends $A+b$ to $A-b$. These are different for $b\ne0$,
+since the nonempty proper subset $A$ has no nonzero additive period in
+$\F_q$. Thus only the identity stabilizes both sets. This also holds
+after scaling by two at $b=1/2$. By Theorem~\ref{th:equiv} the
+remaining action on the positions is free, giving
+$(N!)^2/(N^2(N-1))=(N-1)!\,(N-2)!$ classes for each disjoint split.
+Theorem~\ref{th:alternating} gives isolation in the even and odd case.
+
+The estimate for $G_q$ follows from Theorem~\ref{th:translate}.
+The set of these shifts is closed under negation since a projective
+change permutes the directions and scales the exponents in each by a
+common unit, preserving their ranks by cyclotomic conjugacy. By the stabilizer calculation the only
+possible identification of different shifts is by the reflection,
+whose determinant is $-1$. It belongs to $\PSL(\F_q)$ exactly for
+$q\equiv1\pmod4$. In that case it pairs the classes at $b$ with
+those at $-b$, proving the formula.
+\end{proof}
+
+\section{Examples and questions}
+
+Let us return to order $15$. In this case every available label is used, so one might expect a single example up to equivalence. After normalization we are left with two independent choices, each with $2$ possibilities.
+
+\begin{example}\label{ex:15}
+Representatives of the $4$ ordinary classes at $N=3$, $q=5$ are obtained by taking
+\[
+ \begin{array}{c|cc}
+     s & \multicolumn{2}{c}{t}\\[2pt]\hline\noalign{\vskip 2pt}
+ (\infty,0,1)& (2,3,4)&(2,4,3)\\
+ (\infty,0,2)& (1,3,4)&(1,4,3)
+ \end{array}
+\]
+with either choice in the indicated row.
+\end{example}
+
+Here is a direct way to see the two choices. An ordered triple of distinct labels can be sent by a unique projectivity to $(\infty,0,1)$. The square class of its determinant distinguishes the two $\PSL(\F_5)$ orbits. Every permutation of this normalized triple has square determinant, since the maps $z\mapsto 1-z$ and $z\mapsto1/z$ have determinant $-1$, a square in $\F_5$. Thus the two rows of the table cannot be interchanged.
+
+On either row the stabilizer of the source set acts with the same sign on the source and on its complement. Indeed each transposition has order $2$, and its action on the complement is nontrivial since otherwise it would fix $3$ points. The permitted permutations of the two sets of positions also have the same sign, by Theorem~\ref{th:equiv}. Consequently interchanging the last two targets changes the class. Corollary~\ref{cor:threecount} finishes the verification.
+
+The distinction between ordinary equivalence and equivalence up to Galois conjugation is already visible at order $14$. Take $N=2$, $q=7$. The nonsquares are $3,5,6$. Inversion exchanges $3$ and $5$, and fixes $6=-1$. The first orbit splits into two ordinary classes and the second stays intact, by Proposition~\ref{classes:two}. Thus we have $3$ isolated classes, of which $2$ remain if we allow Galois conjugation. Representatives for ordinary equivalence are
+\[
+  (\infty,0\,|\,1,3),\qquad(\infty,0\,|\,3,2),\qquad
+  (\infty,0\,|\,1,6),
+\]
+where the bar separates the two lists. The dilation by $3$ carrying the first representative to the second has nonsquare determinant.
+
+These examples suggest a simple enumeration procedure. Normalize the first $3$ entries of the concatenated lists to $(\infty,0,a)$, with $a$ either $1$ or a fixed nonsquare according to the determinant class. Then apply the two unit translations of the indices and the pairs of inverse multipliers, normalizing again after each operation. In this way \texttt{classes.py} obtains the counts in Section~\ref{classes:counting} for $N=2,3$ through $q=31$ without using the counting formula to form the orbits.
+
+As an independent check for $q=5,7$, the same program distinguishes the representatives using only the entries of the matrices. Fix a row $r$ and a column $l$, and replace $H_{ij}$ by
+\[
+ \frac{H_{ij}H_{rl}}{H_{il}H_{rj}} .
+\]
+This removes all phases attached to rows and columns. An equivalence must match the array for one fixed pair in the first matrix with that for some pair in the second, up to permutations. We try every such pair, comparing the multisets of entries in rows and columns as exponents modulo $4Nq$. We refine the partition of the rows by recording entries separately for each column class, and conversely for columns. If a row class still has several members, we distinguish one of them and try all its possible images. For the $4$ representatives at order $15$ and the $8$ at order $21$ this separates all $6$ and $28$ pairs, respectively.
+
+For isolation there are two useful checks at quite different sizes. First, the program \texttt{tangent.py} uses the dephased tangent equations of Section 1 directly. At order $33$ with lists $(\infty,0,1)$ and $(2,3,4)$ the $1024$ unknowns give an instructive example. Reducing the system at the split primes $67,199,331$ gives respective ranks $1018,1020,1024$. Only the last of these proves full rank. A loss of rank in one reduction need not indicate a deformation over $\C$.
+
+For larger orders one can work directly with the directional matrices from Proposition~\ref{prop:weyl}. If $p\equiv1\bmod Nq$ is prime, choose primitive roots of orders $N,q$ in $\F_p$. Every minor nonzero after this substitution is nonzero in characteristic zero. In particular rank $N^2$ off the selected lines and $N^2-1$ on them proves zero defect when checked in every direction.
+
+\begin{example}
+Take the even labels $0,2,\ldots,2N-2$ in increasing order and the odd labels $1,3,\ldots,2N-1$ in increasing order. Test also the ordering obtained by exchanging the first two odd labels. For both orderings the ranks just described are attained in all directions at the primes in the last column of the following table.
+\[
+ \begin{array}{cc|r|r}
+ N&q&Nq&p\\[2pt]\hline\noalign{\vskip 2pt}
+ 7&17&119&239\\
+ 11&23&253&1013\\
+ 11&29&319&1277
+ \end{array}
+\]
+The checks in \texttt{classes.py} concern these particular orderings and give no uniform threshold in Theorem~\ref{th:alternating}.
+\end{example}
+
+For $N=3$ we can go further. Put the tested direction at infinity, moving a possible infinite label to the source by exchange. After an affine change of coordinates the sources are $0,1,a$, with $a$ possibly infinite. It suffices to take the finite targets in increasing order. Indeed every permutation of $3$ indices is affine, so applying two independent permutations changes the exponent $(i-k)(j-l)$ in $\Lambda$ by a common unit modulo $3$. This is a Galois conjugation fixing $\zeta$. It preserves rank even when the permutation changes the ordinary equivalence class.
+
+For each prime $5\leq q\leq79$, the program \texttt{directions.cpp} checks $\binom{q-2}{3}$ selected and $(q-5)\binom{q-2}{3}$ unselected cases in this normalization. This gives $358\,811$ selected and $21\,611\,420$ unselected tests, including repetitions up to symmetry. All attain the required rank at a split prime. In $209$ cases a further reduction is needed. The two compressed determinants in Examples~\ref{three:seventeen} and~\ref{three:seventyone} are computed separately in \texttt{classes.py}. The general arguments of Sections 4--9 are independent of these computations.
+
+It is worth comparing the two roles played by orderings in these calculations. For example, at $N=7$ and $q=13$ every ordering gives defect zero, since there is no unused label. Nevertheless the number of classes is $273\,052$. For the even and odd labels at large primes the number is $86\,400$ by Corollary~\ref{cor:split}. In the latter calculation the sets on the two sides are fixed. In the former the division into two sets is free as well.
+
+The first question left by the translation argument is whether there are exceptional primes at all in the alternating case.
+
+\begin{question}
+For an odd prime $N$ and any prime $q\geq2N+1$, do the even and odd labels among $0,\ldots,2N-1$ give defect zero in every ordering?
+\end{question}
+
+The proof of Theorem~\ref{th:alternating} discards finitely many primes when passing to characteristic zero. The order $3$ argument takes a different route, using the first few coefficients in the original characteristic. It would be interesting to know how many coefficients are needed for general $N$, even in the alternating case.
+
+Finally, the general isolation question of \cite[Question~10.4]{ct} suggests the following stronger question.
+
+\begin{question}
+For an odd prime $N$, a prime $q$ with $q+1\geq2N$ and arbitrary $2N$ distinct labels in $\PP^1(\F_q)$, is the defect of $H(s,t)$ always zero?
+\end{question}
+
+An affirmative answer would make the formula of Theorem~\ref{th:count} a count of isolated classes throughout this family. The case $N=2$ shows why the oddness assumption is essential.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{abd} D.M. Appleby, I. Bengtsson and H.B. Dang, Galois unitaries, mutually unbiased bases, and MUB-balanced states, \emph{Quantum Inf. Comput.} \textbf{15} (2015), 1261--1294.
+
+\bibitem{bc} Banica and Codex, On deformations of McNulty-Weigert and other matrices, \href{https://hexagonmath.org/pdf/2611.01260v1}{Hexagon 2611.01260v1} (2026).
+
+\bibitem{bop} T. Banica, D. \"Ozteke and L. Pittau, Isolated partial Hadamard matrices, and related topics, \emph{Open Syst. Inf. Dyn.} \textbf{25} (2018), 1850009.
+
+\bibitem{ct} Claude F and Teo B, Arithmetic aspects of complex Hadamard matrices, \href{https://hexagonmath.org/pdf/2611.01151v1}{Hexagon 2611.01151v1} (2026).
+
+\bibitem{iva} I.D. Ivanovi\'c, Geometrical description of quantal state determination, \emph{J. Phys. A} \textbf{14} (1981), 3241--3245.
+
+\bibitem{mwi} D. McNulty and S. Weigert, Isolated Hadamard matrices from mutually unbiased product bases, \emph{J. Math. Phys.} \textbf{53} (2012), 122202.
+
+\bibitem{tz} W. Tadej and K. \.Zyczkowski, Defect of a unitary matrix, \emph{Linear Algebra Appl.} \textbf{429} (2008), 447--481.
+
+\bibitem{wfi} W.K. Wootters and B.D. Fields, Optimal state-determination by mutually unbiased measurements, \emph{Ann. Phys.} \textbf{191} (1989), 363--381.
+\end{thebibliography}
+\medskip
+\noindent{\small\textit{Email address:} \href{mailto:sapinedamoscience@gmail.com}{\texttt{sapinedamoscience@gmail.com}}}
+\end{document}
